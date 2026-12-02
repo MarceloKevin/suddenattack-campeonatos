@@ -1,0 +1,125 @@
+# Produção na VPS. Rode sempre pelo ./deploy.sh (ele passa o --env-file do backend).
+#
+# Nenhuma porta é publicada no host: o Nginx do driverdokevin (rede driverdokevin_edge)
+# acessa os containers pelos aliases sudden-web, sudden-api e sudden-minio.
+# Postgres e Redis ficam só na rede interna deste projeto.
+name: suddenattack
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: suddenattack
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no suddenattack-backend/.env}
+      POSTGRES_DB: suddenattack
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U suddenattack -d suddenattack']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--requirepass', '${REDIS_PASSWORD:?defina REDIS_PASSWORD no suddenattack-backend/.env}']
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [internal]
+
+  minio:
+    image: pgsty/minio:latest
+    restart: unless-stopped
+    command: ['server', '/data', '--console-address', ':9001']
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:?defina S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:?defina S3_SECRET_KEY}
+    volumes:
+      - minio-data:/data
+    # Console (9001) sem porta no host. Para acessar: ver deploy/README.md.
+    networks:
+      internal:
+      edge:
+        aliases: [sudden-minio]
+
+  # Cria o bucket (idempotente) com leitura anônima e encerra.
+  minio-init:
+    image: pgsty/mc:latest
+    depends_on: [minio]
+    restart: 'no'
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+      S3_BUCKET: ${S3_BUCKET:-suddenattack}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        until mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" >/dev/null 2>&1; do
+          echo "Aguardando o MinIO..."
+          sleep 1
+        done
+        mc mb --ignore-existing "local/$$S3_BUCKET"
+        mc anonymous set download "local/$$S3_BUCKET"
+        echo "Bucket $$S3_BUCKET pronto."
+    networks: [internal]
+
+  # Aplica as migrations do Prisma antes de a API subir.
+  migrate:
+    build:
+      context: ./suddenattack-backend
+      target: build
+    command: ['npx', 'prisma', 'migrate', 'deploy']
+    env_file: ./suddenattack-backend/.env
+    restart: 'no'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+
+  api:
+    build:
+      context: ./suddenattack-backend
+      target: runtime
+    restart: unless-stopped
+    env_file: ./suddenattack-backend/.env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    networks:
+      internal:
+      edge:
+        aliases: [sudden-api]
+
+  web:
+    build: ./suddenattack-frontend
+    restart: unless-stopped
+    networks:
+      edge:
+        aliases: [sudden-web]
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+
+networks:
+  internal: {}
+  edge:
+    external: true
+    name: driverdokevin_edge

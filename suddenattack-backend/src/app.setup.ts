@@ -10,6 +10,9 @@ import type { Env } from './config/env';
 
 export function createFastifyAdapter(): FastifyAdapter {
   return new FastifyAdapter({
+    // Em produção a API fica atrás do Nginx: sem isso request.ip seria o IP do proxy
+    // e o rate limit do login (ThrottlerGuard) valeria para todos os usuários juntos.
+    trustProxy: true,
     requestIdHeader: false,
     genReqId: (req: IncomingMessage) => {
       const id = resolveRequestId(req);
