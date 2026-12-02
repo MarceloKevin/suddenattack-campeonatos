@@ -1,0 +1,5293 @@
+{
+  "version": 1,
+  "exportedAt": "2026-10-31T22:04:50.934Z",
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Marcelo Kevin",
+      "nickname": "KEVUZIN",
+      "inGameRole": "SNA",
+      "email": "marcelo.kevin@suddenattack.com",
+      "avatar": "asset:assets/players/player-1.webp",
+      "status": "online",
+      "role": "captain",
+      "userType": "admin_master",
+      "isAdmin": true,
+      "teamId": "team-sk",
+      "stats": {
+        "matches": 42,
+        "wins": 28,
+        "losses": 14,
+        "winRate": 66.7,
+        "kdRatio": 1.84,
+        "headshots": 432,
+        "mvps": 18
+      },
+      "joinedAt": "12/01/2026"
+    },
+    {
+      "id": "user-2",
+      "name": "Gabriel Santos",
+      "nickname": "SNIPER_VIPER",
+      "inGameRole": "SNA",
+      "email": "viper@suddenattack.com",
+      "avatar": "asset:assets/players/player-2.webp",
+      "status": "in-game",
+      "role": "player",
+      "isAdmin": false,
+      "teamId": "team-sk",
+      "stats": {
+        "matches": 39,
+        "wins": 25,
+        "losses": 14,
+        "winRate": 64.1,
+        "kdRatio": 2.12,
+        "headshots": 510,
+        "mvps": 14
+      },
+      "joinedAt": "15/01/2026"
+    },
+    {
+      "id": "user-3",
+      "name": "Lucas Rocha",
+      "nickname": "GHOST_BR",
+      "inGameRole": "RIFLE",
+      "email": "ghost@suddenattack.com",
+      "avatar": "asset:assets/players/player-3.webp",
+      "status": "online",
+      "role": "player",
+      "isAdmin": false,
+      "teamId": "team-sk",
+      "stats": {
+        "matches": 41,
+        "wins": 27,
+        "losses": 14,
+        "winRate": 65.8,
+        "kdRatio": 1.65,
+        "headshots": 380,
+        "mvps": 8
+      },
+      "joinedAt": "18/01/2026"
+    },
+    {
+      "id": "user-4",
+      "name": "Felipe Mendes",
+      "nickname": "RED_BULLET",
+      "inGameRole": "RIFLE",
+      "email": "red@suddenattack.com",
+      "avatar": "asset:assets/players/player-4.webp",
+      "status": "offline",
+      "role": "player",
+      "isAdmin": false,
+      "teamId": "team-sk",
+      "stats": {
+        "matches": 35,
+        "wins": 23,
+        "losses": 12,
+        "winRate": 65.7,
+        "kdRatio": 1.55,
+        "headshots": 312,
+        "mvps": 6
+      },
+      "joinedAt": "20/01/2026"
+    },
+    {
+      "id": "user-5",
+      "name": "Thiago Moura",
+      "nickname": "SHADOW_SA",
+      "inGameRole": "RIFLE",
+      "email": "shadow@suddenattack.com",
+      "avatar": "asset:assets/players/player-5.webp",
+      "status": "online",
+      "role": "player",
+      "isAdmin": false,
+      "teamId": "team-sk",
+      "stats": {
+        "matches": 30,
+        "wins": 20,
+        "losses": 10,
+        "winRate": 66.6,
+        "kdRatio": 1.48,
+        "headshots": 260,
+        "mvps": 5
+      },
+      "joinedAt": "25/01/2026"
+    },
+    {
+      "id": "user-solo",
+      "name": "Eduardo Ramos",
+      "nickname": "SOLO_STRIKER",
+      "inGameRole": "SNA",
+      "email": "eduardo.solo@suddenattack.com",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "status": "online",
+      "role": "player",
+      "isAdmin": false,
+      "stats": {
+        "matches": 12,
+        "wins": 6,
+        "losses": 6,
+        "winRate": 50,
+        "kdRatio": 1.25,
+        "headshots": 98,
+        "mvps": 2
+      },
+      "joinedAt": "05/02/2026"
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-sk",
+      "name": "teamfrost",
+      "tag": "frost",
+      "logo": "asset:assets/teams/teamfrost-logo.png",
+      "banner": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&h=500&fit=crop&q=80",
+      "description": "Equipe competitiva focada em campeonatos de Sudden Attack, treinamentos táticos diários e busca por títulos nacionais.",
+      "socialLinks": {
+        "instagram": "teamfrost.sa",
+        "youtube": "teamfrost",
+        "twitch": "teamfrost_sa",
+        "twitter": "teamfrostSA",
+        "tiktok": "teamfrost"
+      },
+      "captainId": "user-1",
+      "captainNickname": "Kevuzin",
+      "maxMembers": 10,
+      "createdAt": "Janeiro de 2026",
+      "stats": {
+        "titles": 3,
+        "winRate": 74.2,
+        "matches": 62,
+        "wins": 46,
+        "losses": 16,
+        "points": 2450
+      },
+      "members": [
+        {
+          "userId": "user-1",
+          "nickname": "KEVUZIN",
+          "name": "Marcelo Kevin",
+          "avatar": "asset:assets/players/player-1.webp",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "12/01/2026",
+          "kd": "1.84"
+        },
+        {
+          "userId": "user-2",
+          "nickname": "SNIPER_VIPER",
+          "name": "Gabriel Santos",
+          "avatar": "asset:assets/players/player-2.webp",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "15/01/2026",
+          "kd": "2.12"
+        },
+        {
+          "userId": "user-3",
+          "nickname": "GHOST_BR",
+          "name": "Lucas Rocha",
+          "avatar": "asset:assets/players/player-3.webp",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "18/01/2026",
+          "kd": "1.65"
+        },
+        {
+          "userId": "user-4",
+          "nickname": "RED_BULLET",
+          "name": "Felipe Mendes",
+          "avatar": "asset:assets/players/player-4.webp",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "20/01/2026",
+          "kd": "1.55"
+        },
+        {
+          "userId": "user-5",
+          "nickname": "SHADOW_SA",
+          "name": "Thiago Moura",
+          "avatar": "asset:assets/players/player-5.webp",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "25/01/2026",
+          "kd": "1.48"
+        },
+        {
+          "userId": "user-6",
+          "nickname": "FLASH_SK",
+          "name": "Bruno Alves",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "RESERVA",
+          "rosterSlot": "RESERVA",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/02/2026",
+          "kd": "1.32"
+        },
+        {
+          "userId": "user-7",
+          "nickname": "CLUTCH_SK",
+          "name": "Pedro Henrique",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "RESERVA",
+          "rosterSlot": "RESERVA",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "10/02/2026",
+          "kd": "1.28"
+        },
+        {
+          "userId": "user-8",
+          "nickname": "NOVA_SK",
+          "name": "Rafael Souza",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "FORA",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "15/02/2026",
+          "kd": "1.25"
+        },
+        {
+          "userId": "user-9",
+          "nickname": "DRIFT_SK",
+          "name": "Igor Campos",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "FORA",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "20/02/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "user-10",
+          "nickname": "PIXEL_SK",
+          "name": "André Lima",
+          "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "FORA",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "28/02/2026",
+          "kd": "1.15"
+        }
+      ],
+      "formerMembers": [
+        {
+          "userId": "user-ex-1",
+          "nickname": "BLAZE_SK",
+          "name": "Fábio Nunes",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "joinedDate": "12/01/2026",
+          "leftDate": "10/03/2026",
+          "kd": "1.41"
+        },
+        {
+          "userId": "user-ex-2",
+          "nickname": "ZERO_SK",
+          "name": "Henrique Dias",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+          "role": "RESERVA",
+          "joinedDate": "20/01/2026",
+          "leftDate": "05/04/2026",
+          "kd": "1.22"
+        },
+        {
+          "userId": "user-ex-3",
+          "nickname": "ECHO_OLD",
+          "name": "Marcos Vieira",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "joinedDate": "15/01/2026",
+          "leftDate": "22/05/2026",
+          "kd": "1.33"
+        }
+      ],
+      "invites": [
+        {
+          "id": "invite-sk-1",
+          "userId": "user-solo",
+          "nickname": "SOLO_STRIKER",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "sentAt": "26/10/2026 20:14"
+        },
+        {
+          "id": "invite-sk-2",
+          "userId": "mix-player-1",
+          "nickname": "HEADHUNTER",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "sentAt": "27/10/2026 18:42"
+        },
+        {
+          "id": "invite-sk-3",
+          "userId": "mix-player-9",
+          "nickname": "PHOENIX_SA",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "sentAt": "28/10/2026 09:05"
+        }
+      ],
+      "history": [
+        {
+          "id": "h-1",
+          "tournamentId": "tour-1",
+          "tournamentName": "SUDDEN ATTACK CUP #01",
+          "result": "CAMPEÃO",
+          "date": "28 SET 2026",
+          "prize": "R$ 1.000"
+        },
+        {
+          "id": "h-2",
+          "tournamentId": "tour-2",
+          "tournamentName": "SA WINTER CUP",
+          "result": "SEMIFINAL",
+          "date": "15 AGO 2026",
+          "prize": "R$ 400"
+        },
+        {
+          "id": "h-3",
+          "tournamentId": "tour-3",
+          "tournamentName": "SA OPEN #02",
+          "result": "QUARTAS DE FINAL",
+          "date": "10 JUL 2026"
+        },
+        {
+          "id": "h-4",
+          "tournamentId": "tour-4",
+          "tournamentName": "PRO INVITATIONAL SA 2026",
+          "result": "CAMPEÃO",
+          "date": "30 MAI 2026",
+          "prize": "R$ 3.500"
+        }
+      ]
+    },
+    {
+      "id": "team-dw",
+      "name": "DARK WOLVES",
+      "tag": "DW",
+      "logo": "https://images.unsplash.com/photo-1614680376576-c42917ad4c0a?w=300&h=300&fit=crop&q=80",
+      "description": "Line agressiva de rush tático e controle de bomb site. Fundada por veteranos do Sudden Attack.",
+      "socialLinks": {
+        "instagram": "darkwolves.sa",
+        "twitch": "darkwolves",
+        "kick": "darkwolves"
+      },
+      "captainId": "u-dw-1",
+      "captainNickname": "Vortex_DW",
+      "maxMembers": 10,
+      "createdAt": "Fevereiro de 2026",
+      "stats": {
+        "titles": 2,
+        "winRate": 68,
+        "matches": 50,
+        "wins": 34,
+        "losses": 16,
+        "points": 2180
+      },
+      "members": [
+        {
+          "userId": "u-dw-1",
+          "nickname": "Vortex_DW",
+          "name": "Rodrigo Paes",
+          "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+          "role": "CAPITÃO",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "01/02/2026",
+          "kd": "1.75"
+        },
+        {
+          "userId": "u-dw-2",
+          "nickname": "Nightmare",
+          "name": "Danilo Silva",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
+          "role": "PLAYER",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "02/02/2026",
+          "kd": "1.58"
+        },
+        {
+          "userId": "u-dw-3",
+          "nickname": "Reaper_SA",
+          "name": "Alexandre Costa",
+          "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "05/02/2026",
+          "kd": "1.62"
+        },
+        {
+          "userId": "u-dw-4",
+          "nickname": "Fangz",
+          "name": "Caio Junqueira",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "in-game",
+          "joinedDate": "07/02/2026",
+          "kd": "1.40"
+        },
+        {
+          "userId": "u-dw-5",
+          "nickname": "K1ller",
+          "name": "Hugo Leonardo",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "10/02/2026",
+          "kd": "1.38"
+        }
+      ],
+      "history": [
+        {
+          "id": "h-dw-1",
+          "tournamentId": "tour-1",
+          "tournamentName": "SUDDEN ATTACK CUP #01",
+          "result": "VICE-CAMPEÃO",
+          "date": "28 SET 2026",
+          "prize": "R$ 500"
+        },
+        {
+          "id": "h-dw-2",
+          "tournamentId": "tour-2",
+          "tournamentName": "SA WINTER CUP",
+          "result": "CAMPEÃO",
+          "date": "15 AGO 2026",
+          "prize": "R$ 2.000"
+        }
+      ]
+    },
+    {
+      "id": "team-alpha",
+      "name": "TEAM ALPHA",
+      "tag": "ALP",
+      "logo": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300&h=300&fit=crop&q=80",
+      "description": "Equipe tática com foco em estratégia no mapa Third Supply Base e Dragon Road.",
+      "captainId": "u-alp-1",
+      "captainNickname": "AlphaLeader",
+      "maxMembers": 10,
+      "createdAt": "Março de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 61.5,
+        "matches": 39,
+        "wins": 24,
+        "losses": 15,
+        "points": 1920
+      },
+      "members": [
+        {
+          "userId": "u-alp-1",
+          "nickname": "AlphaLeader",
+          "name": "Bruno Dias",
+          "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+          "role": "CAPITÃO",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "03/03/2026",
+          "kd": "1.60"
+        },
+        {
+          "userId": "u-alp-2",
+          "nickname": "Apex",
+          "name": "Mateus Lima",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/03/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-alp-3",
+          "nickname": "Volt",
+          "name": "Igor Martins",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "04/03/2026",
+          "kd": "1.42"
+        },
+        {
+          "userId": "u-alp-4",
+          "nickname": "Overkill",
+          "name": "Vinicius Soares",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "05/03/2026",
+          "kd": "1.39"
+        }
+      ],
+      "history": [
+        {
+          "id": "h-alp-1",
+          "tournamentId": "tour-1",
+          "tournamentName": "SUDDEN ATTACK CUP #01",
+          "result": "SEMIFINAL",
+          "date": "28 SET 2026",
+          "prize": "R$ 250"
+        }
+      ]
+    },
+    {
+      "id": "team-beta",
+      "name": "TEAM BETA",
+      "tag": "BTA",
+      "logo": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=300&h=300&fit=crop&q=80",
+      "description": "Comunidade focada em revelação de novos talentos do cenário nacional de SA.",
+      "captainId": "u-bta-1",
+      "captainNickname": "BetaPro",
+      "maxMembers": 10,
+      "createdAt": "Abril de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 58,
+        "matches": 28,
+        "wins": 16,
+        "losses": 12,
+        "points": 1420
+      },
+      "members": [
+        {
+          "userId": "u-bta-1",
+          "nickname": "BetaPro",
+          "name": "Diego Neves",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150",
+          "role": "CAPITÃO",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "01/04/2026",
+          "kd": "1.55"
+        },
+        {
+          "userId": "u-bta-2",
+          "nickname": "HeadshotBoy",
+          "name": "Renato Faria",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150",
+          "role": "PLAYER",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "02/04/2026",
+          "kd": "1.63"
+        },
+        {
+          "userId": "u-bta-3",
+          "nickname": "RapidFire",
+          "name": "Samuel Prado",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "04/04/2026",
+          "kd": "1.35"
+        },
+        {
+          "userId": "u-bta-4",
+          "nickname": "Trigger",
+          "name": "Leonardo Melo",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "05/04/2026",
+          "kd": "1.40"
+        },
+        {
+          "userId": "u-bta-5",
+          "nickname": "Crosshair",
+          "name": "Arthur Borges",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "role": "RESERVA",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "10/04/2026",
+          "kd": "1.20"
+        }
+      ],
+      "history": [
+        {
+          "id": "h-bta-1",
+          "tournamentId": "tour-1",
+          "tournamentName": "SUDDEN ATTACK CUP #01",
+          "result": "QUARTAS DE FINAL",
+          "date": "28 SET 2026"
+        }
+      ]
+    },
+    {
+      "id": "team-phantom",
+      "name": "PHANTOM SQUAD",
+      "tag": "PHX",
+      "logo": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=300&fit=crop&q=80",
+      "description": "Jogadores experientes com miras cirúrgicas de TRG-21 e movimentação silenciosa.",
+      "captainId": "u-phx-1",
+      "captainNickname": "Wraith",
+      "maxMembers": 10,
+      "createdAt": "Maio de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 63.3,
+        "matches": 30,
+        "wins": 19,
+        "losses": 11,
+        "points": 1850
+      },
+      "members": [
+        {
+          "userId": "u-phx-1",
+          "nickname": "Wraith",
+          "name": "Guilherme Toledo",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150",
+          "role": "CAPITÃO",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "12/05/2026",
+          "kd": "1.71"
+        },
+        {
+          "userId": "u-phx-2",
+          "nickname": "Specter",
+          "name": "Yuri Ribeiro",
+          "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "14/05/2026",
+          "kd": "1.47"
+        },
+        {
+          "userId": "u-phx-3",
+          "nickname": "Banshee",
+          "name": "Otavio Nogueira",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "15/05/2026",
+          "kd": "1.53"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-redforce",
+      "name": "RED FORCE ESPORTS",
+      "tag": "RFE",
+      "logo": "https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=300&h=300&fit=crop&q=80",
+      "description": "Clã tradicional brasileiro revivendo o cenário competitivo com foco total em campeonatos tier 1.",
+      "captainId": "u-rfe-1",
+      "captainNickname": "RedCommander",
+      "maxMembers": 10,
+      "createdAt": "Junho de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 52,
+        "matches": 25,
+        "wins": 13,
+        "losses": 12,
+        "points": 1180
+      },
+      "members": [
+        {
+          "userId": "u-rfe-1",
+          "nickname": "RedCommander",
+          "name": "Rafael Guimarães",
+          "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
+          "role": "CAPITÃO",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "01/06/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-rfe-2",
+          "nickname": "Crimson",
+          "name": "Mauricio Paz",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "role": "PLAYER",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "03/06/2026",
+          "kd": "1.38"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-cobra",
+      "name": "COBRA VIPER",
+      "tag": "CBR",
+      "logo": "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=300&h=300&fit=crop&q=80",
+      "description": "Line rápida e agressiva, especializada em executes de mid e retakes de site.",
+      "socialLinks": {
+        "youtube": "cobraviper",
+        "facebook": "cobraviper.sa"
+      },
+      "captainId": "u-cbr-1",
+      "captainNickname": "VenomCBR",
+      "maxMembers": 10,
+      "createdAt": "Março de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 58,
+        "matches": 40,
+        "wins": 23,
+        "losses": 17,
+        "points": 1780
+      },
+      "members": [
+        {
+          "userId": "u-cbr-1",
+          "nickname": "VENOM_CBR",
+          "name": "André Costa",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
+          "role": "CAPITÃO",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/03/2026",
+          "kd": "1.67"
+        },
+        {
+          "userId": "u-cbr-2",
+          "nickname": "FANGZ",
+          "name": "Ricardo Melo",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "03/03/2026",
+          "kd": "1.52"
+        },
+        {
+          "userId": "u-cbr-3",
+          "nickname": "STRIKE_CBR",
+          "name": "João Victor",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150",
+          "role": "PLAYER",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/03/2026",
+          "kd": "1.44"
+        },
+        {
+          "userId": "u-cbr-4",
+          "nickname": "COIL",
+          "name": "Matheus Pires",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "in-game",
+          "joinedDate": "07/03/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-cbr-5",
+          "nickname": "NEST_CBR",
+          "name": "Caio Ferreira",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150",
+          "role": "PLAYER",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "10/03/2026",
+          "kd": "1.35"
+        },
+        {
+          "userId": "u-cbr-6",
+          "nickname": "SCALE_SUB",
+          "name": "Diego Ramos",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150",
+          "role": "RESERVA",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "15/03/2026",
+          "kd": "1.22"
+        },
+        {
+          "userId": "u-cbr-7",
+          "nickname": "HISS_SUB",
+          "name": "Lucas Andrade",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "role": "RESERVA",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "18/03/2026",
+          "kd": "1.18"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-storm",
+      "name": "STORM TROOPERS",
+      "tag": "STM",
+      "logo": "⛈️",
+      "description": "Pressão constante e mid-control. Especialistas em mapas abertos.",
+      "captainId": "u-stm-1",
+      "captainNickname": "THUNDER_STM",
+      "maxMembers": 10,
+      "createdAt": "Abril de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 61.2,
+        "matches": 44,
+        "wins": 27,
+        "losses": 17,
+        "points": 1680
+      },
+      "members": [
+        {
+          "userId": "u-stm-1",
+          "nickname": "THUNDER_STM",
+          "name": "Rafael Borges",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/03/2026",
+          "kd": "1.15"
+        },
+        {
+          "userId": "u-stm-2",
+          "nickname": "BOLT_STM",
+          "name": "Diego Nascimento",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/03/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "u-stm-3",
+          "nickname": "GALE",
+          "name": "Vinicius Prado",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/03/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-stm-4",
+          "nickname": "TEMPEST",
+          "name": "Hugo Martins",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/03/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-stm-5",
+          "nickname": "CYCLONE_STM",
+          "name": "Leandro Pires",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/03/2026",
+          "kd": "1.39"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-nexus",
+      "name": "NEXUS GAMING",
+      "tag": "NEX",
+      "logo": "💠",
+      "description": "Line sincronizada, foco em utilidade e retakes limpos.",
+      "captainId": "u-nex-1",
+      "captainNickname": "CORE_NEX",
+      "maxMembers": 10,
+      "createdAt": "Abril de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 55.4,
+        "matches": 38,
+        "wins": 21,
+        "losses": 17,
+        "points": 1420
+      },
+      "members": [
+        {
+          "userId": "u-nex-1",
+          "nickname": "CORE_NEX",
+          "name": "Bruno Teixeira",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/04/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "u-nex-2",
+          "nickname": "LINK",
+          "name": "Felipe Araujo",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/04/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-nex-3",
+          "nickname": "NODE_NEX",
+          "name": "Gustavo Reis",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/04/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-nex-4",
+          "nickname": "PULSE",
+          "name": "Marcelo Dantas",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/04/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-nex-5",
+          "nickname": "SYNC_NEX",
+          "name": "Otávio Lima",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/04/2026",
+          "kd": "1.45"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-valkyrie",
+      "name": "VALKYRIE SA",
+      "tag": "VLK",
+      "logo": "🛡️",
+      "description": "Defesa sólida e clutches. Time convidado em várias opens.",
+      "captainId": "u-vlk-1",
+      "captainNickname": "SHIELD_VLK",
+      "maxMembers": 10,
+      "createdAt": "Março de 2026",
+      "stats": {
+        "titles": 2,
+        "winRate": 67.8,
+        "matches": 52,
+        "wins": 35,
+        "losses": 17,
+        "points": 2100
+      },
+      "members": [
+        {
+          "userId": "u-vlk-1",
+          "nickname": "SHIELD_VLK",
+          "name": "Camila Duarte",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/05/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-vlk-2",
+          "nickname": "SPEAR",
+          "name": "Renata Souza",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/05/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-vlk-3",
+          "nickname": "WING_VLK",
+          "name": "Patrícia Nunes",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/05/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-vlk-4",
+          "nickname": "AEGIS",
+          "name": "Juliana Costa",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/05/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-vlk-5",
+          "nickname": "VALKYR",
+          "name": "Fernanda Melo",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/05/2026",
+          "kd": "1.51"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-bullet",
+      "name": "BULLET PROOF",
+      "tag": "BPF",
+      "logo": "💥",
+      "description": "Entry agressivo e trades rápidos. Preferem MD1 de tiro curto.",
+      "captainId": "u-bpf-1",
+      "captainNickname": "SHELL_BPF",
+      "maxMembers": 10,
+      "createdAt": "Maio de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 52,
+        "matches": 30,
+        "wins": 16,
+        "losses": 14,
+        "points": 1180
+      },
+      "members": [
+        {
+          "userId": "u-bpf-1",
+          "nickname": "SHELL_BPF",
+          "name": "Danilo Freitas",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/06/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-bpf-2",
+          "nickname": "ROUND",
+          "name": "Igor Santana",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/06/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-bpf-3",
+          "nickname": "CASING",
+          "name": "Paulo Henrique",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/06/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-bpf-4",
+          "nickname": "MAG_BPF",
+          "name": "Sérgio Lopes",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/06/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-bpf-5",
+          "nickname": "TRIGGER_BPF",
+          "name": "Wagner Dias",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/06/2026",
+          "kd": "1.57"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-apex",
+      "name": "APEX LEGENDS SA",
+      "tag": "APX",
+      "logo": "🦅",
+      "description": "Altos e baixos, mas sempre perigosos em playoffs.",
+      "captainId": "u-apx-1",
+      "captainNickname": "PEAK_APX",
+      "maxMembers": 10,
+      "createdAt": "Fevereiro de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 59.5,
+        "matches": 48,
+        "wins": 29,
+        "losses": 19,
+        "points": 1750
+      },
+      "members": [
+        {
+          "userId": "u-apx-1",
+          "nickname": "PEAK_APX",
+          "name": "Alan Ribeiro",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/07/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-apx-2",
+          "nickname": "SUMMIT",
+          "name": "César Fonseca",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/07/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-apx-3",
+          "nickname": "EAGLE_APX",
+          "name": "Eduardo Pinto",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/07/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-apx-4",
+          "nickname": "SOAR",
+          "name": "Fábio Correia",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/07/2026",
+          "kd": "1.57"
+        },
+        {
+          "userId": "u-apx-5",
+          "nickname": "CREST",
+          "name": "Gilberto Ramos",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/07/2026",
+          "kd": "1.63"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-titan",
+      "name": "TITAN BRASIL",
+      "tag": "TTN",
+      "logo": "⚔️",
+      "description": "Estilo clássico 5v5, paciência em execute e post-plant.",
+      "captainId": "u-ttn-1",
+      "captainNickname": "COLOSSUS",
+      "maxMembers": 10,
+      "createdAt": "Janeiro de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 63,
+        "matches": 55,
+        "wins": 35,
+        "losses": 20,
+        "points": 1920
+      },
+      "members": [
+        {
+          "userId": "u-ttn-1",
+          "nickname": "COLOSSUS",
+          "name": "Henrique Barros",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/03/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-ttn-2",
+          "nickname": "ATLAS_TTN",
+          "name": "Ivan Cardoso",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/03/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-ttn-3",
+          "nickname": "GOLIATH",
+          "name": "Jorge Almeida",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/03/2026",
+          "kd": "1.57"
+        },
+        {
+          "userId": "u-ttn-4",
+          "nickname": "KRAKEN",
+          "name": "Kleber Souza",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/03/2026",
+          "kd": "1.63"
+        },
+        {
+          "userId": "u-ttn-5",
+          "nickname": "TITAN_IGL",
+          "name": "Luiz Fernando",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/03/2026",
+          "kd": "1.15"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-iron",
+      "name": "IRON CLAN",
+      "tag": "IRN",
+      "logo": "⛓️",
+      "description": "Disciplina de treino e anti-eco forte.",
+      "captainId": "u-irn-1",
+      "captainNickname": "FORGE_IRN",
+      "maxMembers": 10,
+      "createdAt": "Março de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 54.8,
+        "matches": 41,
+        "wins": 22,
+        "losses": 19,
+        "points": 1360
+      },
+      "members": [
+        {
+          "userId": "u-irn-1",
+          "nickname": "FORGE_IRN",
+          "name": "Márcio Tavares",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/04/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-irn-2",
+          "nickname": "ANVIL",
+          "name": "Nelson Vieira",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/04/2026",
+          "kd": "1.57"
+        },
+        {
+          "userId": "u-irn-3",
+          "nickname": "STEEL_IRN",
+          "name": "Orlando Campos",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/04/2026",
+          "kd": "1.63"
+        },
+        {
+          "userId": "u-irn-4",
+          "nickname": "CHAIN",
+          "name": "Pedro Augusto",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/04/2026",
+          "kd": "1.15"
+        },
+        {
+          "userId": "u-irn-5",
+          "nickname": "RUST",
+          "name": "Quintino Melo",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/04/2026",
+          "kd": "1.21"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-blitz",
+      "name": "BLITZKRIEG",
+      "tag": "BLZ",
+      "logo": "⚡",
+      "description": "Rush coordenado e timings agressivos nos primeiros rounds.",
+      "captainId": "u-blz-1",
+      "captainNickname": "CHARGE_BLZ",
+      "maxMembers": 10,
+      "createdAt": "Maio de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 57.1,
+        "matches": 36,
+        "wins": 21,
+        "losses": 15,
+        "points": 1290
+      },
+      "members": [
+        {
+          "userId": "u-blz-1",
+          "nickname": "CHARGE_BLZ",
+          "name": "Ricardo Neves",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/05/2026",
+          "kd": "1.57"
+        },
+        {
+          "userId": "u-blz-2",
+          "nickname": "SWIFT",
+          "name": "Samuel Ortiz",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/05/2026",
+          "kd": "1.63"
+        },
+        {
+          "userId": "u-blz-3",
+          "nickname": "DASH_BLZ",
+          "name": "Tiago Barbosa",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/05/2026",
+          "kd": "1.15"
+        },
+        {
+          "userId": "u-blz-4",
+          "nickname": "SPARK",
+          "name": "Ubirajara Costa",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/05/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "u-blz-5",
+          "nickname": "FLASH_BLZ",
+          "name": "Vitor Hugo",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/05/2026",
+          "kd": "1.27"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-shadow",
+      "name": "SHADOW RUNNERS",
+      "tag": "SRN",
+      "logo": "👤",
+      "description": "Flanks e info plays. Preferem mapas com muita verticalidade.",
+      "captainId": "u-srn-1",
+      "captainNickname": "SHADE_SRN",
+      "maxMembers": 10,
+      "createdAt": "Abril de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 50.5,
+        "matches": 33,
+        "wins": 17,
+        "losses": 16,
+        "points": 1110
+      },
+      "members": [
+        {
+          "userId": "u-srn-1",
+          "nickname": "SHADE_SRN",
+          "name": "William Castro",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/06/2026",
+          "kd": "1.63"
+        },
+        {
+          "userId": "u-srn-2",
+          "nickname": "SILHOUETTE",
+          "name": "Xavier Lopes",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/06/2026",
+          "kd": "1.15"
+        },
+        {
+          "userId": "u-srn-3",
+          "nickname": "UMBRA",
+          "name": "Yuri Monteiro",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/06/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "u-srn-4",
+          "nickname": "PHANTOM_SRN",
+          "name": "Zeca Pinheiro",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/06/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-srn-5",
+          "nickname": "NIGHT_SRN",
+          "name": "Arthur Gomes",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/06/2026",
+          "kd": "1.33"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-frost",
+      "name": "FROST LEGION",
+      "tag": "FRS",
+      "logo": "❄️",
+      "description": "Controle de ritmo e paciência. Fortes em half-time comebacks.",
+      "captainId": "u-frs-1",
+      "captainNickname": "GLACIER",
+      "maxMembers": 10,
+      "createdAt": "Junho de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 56,
+        "matches": 28,
+        "wins": 16,
+        "losses": 12,
+        "points": 980
+      },
+      "members": [
+        {
+          "userId": "u-frs-1",
+          "nickname": "GLACIER",
+          "name": "Breno Carvalho",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/07/2026",
+          "kd": "1.15"
+        },
+        {
+          "userId": "u-frs-2",
+          "nickname": "ICE_FRS",
+          "name": "Caio Mendes",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/07/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "u-frs-3",
+          "nickname": "HAIL",
+          "name": "Davi Rocha",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/07/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-frs-4",
+          "nickname": "POLAR",
+          "name": "Enzo Martins",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/07/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-frs-5",
+          "nickname": "FROST_IGL",
+          "name": "Francisco Dias",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/07/2026",
+          "kd": "1.39"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-hydra",
+      "name": "HYDRA GAMING",
+      "tag": "HYD",
+      "logo": "🐉",
+      "description": "Múltiplos IGLs rotativos e adaptações mid-round.",
+      "captainId": "u-hyd-1",
+      "captainNickname": "HEADS_HYD",
+      "maxMembers": 10,
+      "createdAt": "Junho de 2026",
+      "stats": {
+        "titles": 1,
+        "winRate": 60.3,
+        "matches": 40,
+        "wins": 24,
+        "losses": 16,
+        "points": 1540
+      },
+      "members": [
+        {
+          "userId": "u-hyd-1",
+          "nickname": "HEADS_HYD",
+          "name": "Gabriel Porto",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/03/2026",
+          "kd": "1.21"
+        },
+        {
+          "userId": "u-hyd-2",
+          "nickname": "FANG_HYD",
+          "name": "Heitor Campos",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/03/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-hyd-3",
+          "nickname": "SCALE",
+          "name": "Ítalo Ferreira",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/03/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-hyd-4",
+          "nickname": "VENOM_HYD",
+          "name": "João Pedro",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/03/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-hyd-5",
+          "nickname": "COIL_HYD",
+          "name": "Kaique Borges",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/03/2026",
+          "kd": "1.45"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-quantum",
+      "name": "QUANTUM FORCE",
+      "tag": "QTM",
+      "logo": "⚛️",
+      "description": "Táticas modernas e demo-review obrigatório pós-treino.",
+      "captainId": "u-qtm-1",
+      "captainNickname": "QUARK",
+      "maxMembers": 10,
+      "createdAt": "Julho de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 58.7,
+        "matches": 26,
+        "wins": 15,
+        "losses": 11,
+        "points": 920
+      },
+      "members": [
+        {
+          "userId": "u-qtm-1",
+          "nickname": "QUARK",
+          "name": "Leonardo Dias",
+          "avatar": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/04/2026",
+          "kd": "1.27"
+        },
+        {
+          "userId": "u-qtm-2",
+          "nickname": "PHOTON",
+          "name": "Mateus Oliveira",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/04/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-qtm-3",
+          "nickname": "SPIN_QTM",
+          "name": "Nicolas Prado",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/04/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-qtm-4",
+          "nickname": "ORBIT",
+          "name": "Otávio Santos",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/04/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-qtm-5",
+          "nickname": "WAVE_QTM",
+          "name": "Pietro Almeida",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/04/2026",
+          "kd": "1.51"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-orbital",
+      "name": "ORBITAL STRIKE",
+      "tag": "ORB",
+      "logo": "🛰️",
+      "description": "Executes longos e domínio de utilidade smoke/flash.",
+      "captainId": "u-orb-1",
+      "captainNickname": "SATELLITE",
+      "maxMembers": 10,
+      "createdAt": "Julho de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 53.2,
+        "matches": 24,
+        "wins": 13,
+        "losses": 11,
+        "points": 860
+      },
+      "members": [
+        {
+          "userId": "u-orb-1",
+          "nickname": "SATELLITE",
+          "name": "Rafael Queiroz",
+          "avatar": "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/05/2026",
+          "kd": "1.33"
+        },
+        {
+          "userId": "u-orb-2",
+          "nickname": "LASER_ORB",
+          "name": "Rodrigo Farias",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/05/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-orb-3",
+          "nickname": "COMET",
+          "name": "Santiago Melo",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/05/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-orb-4",
+          "nickname": "PROBE",
+          "name": "Theo Barbosa",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/05/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-orb-5",
+          "nickname": "ORBIT_IGL",
+          "name": "Tomás Ribeiro",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/05/2026",
+          "kd": "1.57"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-eclipse",
+      "name": "ECLIPSE UNIT",
+      "tag": "ECL",
+      "logo": "🌑",
+      "description": "Line noturna, foco em scrims e opens regionais.",
+      "captainId": "u-ecl-1",
+      "captainNickname": "UMBRA_ECL",
+      "maxMembers": 10,
+      "createdAt": "Agosto de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 51.8,
+        "matches": 22,
+        "wins": 11,
+        "losses": 11,
+        "points": 790
+      },
+      "members": [
+        {
+          "userId": "u-ecl-1",
+          "nickname": "UMBRA_ECL",
+          "name": "Uriel Costa",
+          "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/06/2026",
+          "kd": "1.39"
+        },
+        {
+          "userId": "u-ecl-2",
+          "nickname": "LUNAR",
+          "name": "Vicente Lopes",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/06/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-ecl-3",
+          "nickname": "SOLAR_ECL",
+          "name": "Wesley Nunes",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/06/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-ecl-4",
+          "nickname": "PENUMBRA",
+          "name": "Yuri Andrade",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/06/2026",
+          "kd": "1.57"
+        },
+        {
+          "userId": "u-ecl-5",
+          "nickname": "BLACKOUT",
+          "name": "Zion Martins",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/06/2026",
+          "kd": "1.63"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "team-riptide",
+      "name": "RIPTIDE BR",
+      "tag": "RIP",
+      "logo": "🌊",
+      "description": "Time novo em ascensão, mix de talentos do cenário amador.",
+      "captainId": "u-rip-1",
+      "captainNickname": "SURGE_RIP",
+      "maxMembers": 10,
+      "createdAt": "Agosto de 2026",
+      "stats": {
+        "titles": 0,
+        "winRate": 49,
+        "matches": 20,
+        "wins": 10,
+        "losses": 10,
+        "points": 720
+      },
+      "members": [
+        {
+          "userId": "u-rip-1",
+          "nickname": "SURGE_RIP",
+          "name": "André Luiz",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+          "role": "CAPITÃO",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "online",
+          "joinedDate": "01/07/2026",
+          "kd": "1.45"
+        },
+        {
+          "userId": "u-rip-2",
+          "nickname": "CURRENT",
+          "name": "Bento Silva",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "offline",
+          "joinedDate": "02/07/2026",
+          "kd": "1.51"
+        },
+        {
+          "userId": "u-rip-3",
+          "nickname": "WAVE_RIP",
+          "name": "Cauã Pereira",
+          "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "in-game",
+          "joinedDate": "03/07/2026",
+          "kd": "1.57"
+        },
+        {
+          "userId": "u-rip-4",
+          "nickname": "TIDE",
+          "name": "Davi Lucas",
+          "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "RIFLE",
+          "status": "online",
+          "joinedDate": "04/07/2026",
+          "kd": "1.63"
+        },
+        {
+          "userId": "u-rip-5",
+          "nickname": "RIP_IGL",
+          "name": "Elias Monteiro",
+          "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+          "role": "PLAYER",
+          "rosterSlot": "LINEUP",
+          "inGameRole": "SNA",
+          "status": "offline",
+          "joinedDate": "05/07/2026",
+          "kd": "1.15"
+        }
+      ],
+      "history": []
+    }
+  ],
+  "tournaments": [
+    {
+      "id": "tour-1",
+      "name": "SUDDEN ATTACK CUP #01",
+      "tag": "SACUP01",
+      "description": "O maior campeonato oficial da temporada de primavera de Sudden Attack. 16 equipes disputando a glória, chave eliminatória simples com semifinais e grande final transmitida ao vivo.",
+      "status": "active",
+      "format": "MD3",
+      "structure": "single_elim",
+      "phaseFormats": {
+        "groups": "MD1",
+        "knockout": "MD3",
+        "final": "MD5"
+      },
+      "startDate": "20 SET 2026",
+      "endDate": "28 SET 2026",
+      "prizePool": "R$ 1.000",
+      "firstPlacePrize": "R$ 600 + Troféu Exclusivo + Vaga Master",
+      "secondPlacePrize": "R$ 300",
+      "thirdPlacePrize": "R$ 100",
+      "maxTeams": 16,
+      "server": "Servidor Oficial SA #03 - Anti-Cheat Rigoroso",
+      "rules": [
+        {
+          "id": "rule-tour1-formato",
+          "title": "Formato de jogo",
+          "items": [
+            "Regras Oficiais Sudden Attack 5v5 (Search & Destroy).",
+            "8 rounds para troca de lado, vence a equipe com 9 rounds (MD3)."
+          ]
+        },
+        {
+          "id": "rule-tour1-mapas",
+          "title": "Mapas",
+          "items": [
+            "Map Pool: Third Supply Base, Dragon Road, White Squall, Old Town, Cross Counter."
+          ]
+        },
+        {
+          "id": "rule-tour1-armas",
+          "title": "Armas e equipamentos",
+          "items": [
+            "Armas restritas: Somente arsenais homologados de campeonato (AK-47, TRG-21, M4A1). Proibido granadas especiais."
+          ]
+        },
+        {
+          "id": "rule-tour1-horario",
+          "title": "Pontualidade",
+          "items": [
+            "Tolerância de atraso: 10 minutos após o horário agendado."
+          ]
+        }
+      ],
+      "registeredTeams": [
+        {
+          "id": "team-sk",
+          "name": "teamfrost",
+          "tag": "frost",
+          "logo": "asset:assets/teams/teamfrost-logo.png",
+          "playersCount": 5,
+          "seed": 1,
+          "registeredAt": "10/09/2026 09:12",
+          "confirmed": true
+        },
+        {
+          "id": "team-dw",
+          "name": "DARK WOLVES",
+          "tag": "DW",
+          "logo": "🐺",
+          "playersCount": 5,
+          "seed": 2,
+          "registeredAt": "10/09/2026 10:05",
+          "confirmed": true
+        },
+        {
+          "id": "team-alpha",
+          "name": "TEAM ALPHA",
+          "tag": "ALP",
+          "logo": "⚡",
+          "playersCount": 4,
+          "seed": 3,
+          "registeredAt": "11/09/2026 11:20",
+          "confirmed": true
+        },
+        {
+          "id": "team-beta",
+          "name": "TEAM BETA",
+          "tag": "BTA",
+          "logo": "🎯",
+          "playersCount": 5,
+          "seed": 4,
+          "registeredAt": "11/09/2026 14:33",
+          "confirmed": true
+        },
+        {
+          "id": "team-phantom",
+          "name": "PHANTOM SQUAD",
+          "tag": "PHX",
+          "logo": "👻",
+          "playersCount": 5,
+          "seed": 5,
+          "registeredAt": "12/09/2026 08:44",
+          "confirmed": true
+        },
+        {
+          "id": "team-redforce",
+          "name": "RED FORCE ESPORTS",
+          "tag": "RFE",
+          "logo": "🔴",
+          "playersCount": 5,
+          "seed": 6,
+          "registeredAt": "12/09/2026 16:18",
+          "confirmed": true
+        },
+        {
+          "id": "team-storm",
+          "name": "STORM TROOPERS",
+          "tag": "STM",
+          "logo": "⛈️",
+          "playersCount": 5,
+          "seed": 7,
+          "registeredAt": "13/09/2026 09:51",
+          "confirmed": true
+        },
+        {
+          "id": "team-nexus",
+          "name": "NEXUS GAMING",
+          "tag": "NEX",
+          "logo": "💠",
+          "playersCount": 5,
+          "seed": 8,
+          "registeredAt": "13/09/2026 18:02",
+          "confirmed": true
+        },
+        {
+          "id": "team-valkyrie",
+          "name": "VALKYRIE SA",
+          "tag": "VLK",
+          "logo": "🛡️",
+          "playersCount": 5,
+          "seed": 9,
+          "registeredAt": "14/09/2026 10:27",
+          "confirmed": true
+        },
+        {
+          "id": "team-apex",
+          "name": "APEX LEGENDS SA",
+          "tag": "APX",
+          "logo": "🦅",
+          "playersCount": 5,
+          "seed": 10,
+          "registeredAt": "14/09/2026 19:40",
+          "confirmed": true
+        },
+        {
+          "id": "team-titan",
+          "name": "TITAN BRASIL",
+          "tag": "TTN",
+          "logo": "⚔️",
+          "playersCount": 5,
+          "seed": 11,
+          "registeredAt": "15/09/2026 11:15",
+          "confirmed": true
+        },
+        {
+          "id": "team-bullet",
+          "name": "BULLET PROOF",
+          "tag": "BPF",
+          "logo": "💥",
+          "playersCount": 5,
+          "registeredAt": "18/09/2026 08:22",
+          "confirmed": false
+        },
+        {
+          "id": "team-iron",
+          "name": "IRON CLAN",
+          "tag": "IRN",
+          "logo": "⛓️",
+          "playersCount": 5,
+          "registeredAt": "19/09/2026 13:47",
+          "confirmed": false
+        },
+        {
+          "id": "team-blitz",
+          "name": "BLITZKRIEG",
+          "tag": "BLZ",
+          "logo": "⚡",
+          "playersCount": 5,
+          "registeredAt": "20/09/2026 17:05",
+          "confirmed": false
+        },
+        {
+          "id": "team-frost",
+          "name": "FROST LEGION",
+          "tag": "FRS",
+          "logo": "❄️",
+          "playersCount": 5,
+          "registeredAt": "21/09/2026 09:33",
+          "confirmed": false
+        },
+        {
+          "id": "team-hydra",
+          "name": "HYDRA GAMING",
+          "tag": "HYD",
+          "logo": "🐉",
+          "playersCount": 5,
+          "registeredAt": "22/09/2026 20:11",
+          "confirmed": false
+        }
+      ],
+      "championTeam": {
+        "id": "team-sk",
+        "name": "teamfrost",
+        "tag": "frost",
+        "logo": "asset:assets/teams/teamfrost-logo.png"
+      },
+      "brackets": [
+        {
+          "id": "b-q1",
+          "round": "QUARTAS",
+          "matchNumber": 1,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 SET - 19:00",
+          "playedMaps": [
+            {
+              "map": "Crossport",
+              "order": 1,
+              "status": "PICKED",
+              "team1Score": 13,
+              "team2Score": 11
+            },
+            {
+              "map": "DragonRoad",
+              "order": 2,
+              "status": "PICKED",
+              "team1Score": 13,
+              "team2Score": 8
+            },
+            {
+              "map": "CityCat",
+              "order": 3,
+              "status": "NOT_PLAYED",
+              "team1Score": null,
+              "team2Score": null
+            }
+          ]
+        },
+        {
+          "id": "b-q2",
+          "round": "QUARTAS",
+          "matchNumber": 2,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-nexus",
+            "name": "NEXUS GAMING",
+            "tag": "NEX",
+            "logo": "💠",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 SET - 20:30"
+        },
+        {
+          "id": "b-q3",
+          "round": "QUARTAS",
+          "matchNumber": 3,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-phantom",
+            "name": "PHANTOM SQUAD",
+            "tag": "PHX",
+            "logo": "👻",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 SET - 19:00"
+        },
+        {
+          "id": "b-q4",
+          "round": "QUARTAS",
+          "matchNumber": 4,
+          "team1": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-redforce",
+            "name": "RED FORCE",
+            "tag": "RFE",
+            "logo": "🔴",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 SET - 20:30"
+        },
+        {
+          "id": "b-s1",
+          "round": "SEMIFINAL",
+          "matchNumber": 5,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "24 SET - 19:00"
+        },
+        {
+          "id": "b-s2",
+          "round": "SEMIFINAL",
+          "matchNumber": 6,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "24 SET - 21:00"
+        },
+        {
+          "id": "b-f1",
+          "round": "FINAL",
+          "matchNumber": 7,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 3,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "28 SET - 20:00"
+        }
+      ],
+      "mapIds": [
+        "map-crossport",
+        "map-old-town",
+        "map-citycat",
+        "map-provence",
+        "map-depot5",
+        "map-depot3",
+        "map-dragonroad"
+      ]
+    },
+    {
+      "id": "tour-2",
+      "name": "SA WINTER CUP",
+      "tag": "SAWINTER",
+      "description": "Edição de inverno reunindo os melhores clãs do Sudden Attack Brasil.",
+      "status": "finished",
+      "format": "MD3",
+      "structure": "single_elim",
+      "phaseFormats": {
+        "groups": "MD1",
+        "knockout": "MD3",
+        "final": "MD5"
+      },
+      "startDate": "05 AGO 2026",
+      "endDate": "15 AGO 2026",
+      "prizePool": "R$ 2.000",
+      "firstPlacePrize": "R$ 1.300",
+      "secondPlacePrize": "R$ 500",
+      "thirdPlacePrize": "R$ 200",
+      "maxTeams": 16,
+      "server": "Servidor Oficial SA #01",
+      "rules": [
+        {
+          "id": "rule-tour2-geral",
+          "title": "Geral",
+          "items": [
+            "Regras Search & Destroy 5v5 clássicas"
+          ]
+        }
+      ],
+      "registeredTeams": [
+        {
+          "id": "team-sk",
+          "name": "teamfrost",
+          "tag": "frost",
+          "logo": "asset:assets/teams/teamfrost-logo.png",
+          "playersCount": 5,
+          "registeredAt": "11/09/2026 11:07",
+          "confirmed": true
+        },
+        {
+          "id": "team-dw",
+          "name": "DARK WOLVES",
+          "tag": "DW",
+          "logo": "🐺",
+          "playersCount": 5,
+          "registeredAt": "12/09/2026 12:14",
+          "confirmed": true
+        },
+        {
+          "id": "team-alpha",
+          "name": "TEAM ALPHA",
+          "tag": "ALP",
+          "logo": "⚡",
+          "playersCount": 4,
+          "registeredAt": "13/09/2026 13:21",
+          "confirmed": true
+        },
+        {
+          "id": "team-beta",
+          "name": "TEAM BETA",
+          "tag": "BTA",
+          "logo": "🎯",
+          "playersCount": 5,
+          "registeredAt": "14/09/2026 14:28",
+          "confirmed": true
+        }
+      ],
+      "championTeam": {
+        "id": "team-dw",
+        "name": "DARK WOLVES",
+        "tag": "DW",
+        "logo": "🐺"
+      },
+      "brackets": [
+        {
+          "id": "b-w-f1",
+          "round": "FINAL",
+          "matchNumber": 1,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 3,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED"
+        }
+      ],
+      "mapIds": [
+        "map-crossport",
+        "map-old-town",
+        "map-citycat",
+        "map-provence",
+        "map-depot5",
+        "map-depot3",
+        "map-dragonroad"
+      ]
+    },
+    {
+      "id": "tour-3",
+      "name": "SUDDEN ATTACK ELITE LEAGUE #03",
+      "tag": "SAELITE03",
+      "description": "Inscrições abertas para a terceira edição da Liga de Elite. Vagas limitadas para times com média K/D superior a 1.20.",
+      "status": "open",
+      "format": "MD3",
+      "structure": "groups_single_elim",
+      "phaseFormats": {
+        "groups": "MD1",
+        "knockout": "MD3",
+        "final": "MD5"
+      },
+      "groupCount": 4,
+      "qualifyPerGroup": 2,
+      "startDate": "10 OUT 2026",
+      "endDate": "25 OUT 2026",
+      "prizePool": "R$ 3.500",
+      "firstPlacePrize": "R$ 2.200",
+      "secondPlacePrize": "R$ 900",
+      "thirdPlacePrize": "R$ 400",
+      "maxTeams": 16,
+      "server": "Servidor Competitivo SP #02",
+      "rules": [
+        {
+          "id": "rule-tour3-fairplay",
+          "title": "Fair play",
+          "items": [
+            "Anti-cheat obrigatório em execução com gravação de tela na final.",
+            "Proibido macros e periféricos com auxílio de disparo."
+          ]
+        }
+      ],
+      "registeredTeams": [
+        {
+          "id": "team-sk",
+          "name": "teamfrost",
+          "tag": "frost",
+          "logo": "asset:assets/teams/teamfrost-logo.png",
+          "playersCount": 7,
+          "registeredAt": "15/09/2026 15:35",
+          "confirmed": true,
+          "lineupPlayerIds": [
+            "user-1",
+            "user-2",
+            "user-3",
+            "user-4",
+            "user-5"
+          ],
+          "reservePlayerIds": [
+            "user-6",
+            "user-7"
+          ]
+        },
+        {
+          "id": "team-dw",
+          "name": "DARK WOLVES",
+          "tag": "DW",
+          "logo": "🐺",
+          "playersCount": 5,
+          "registeredAt": "16/09/2026 16:42",
+          "confirmed": true,
+          "lineupPlayerIds": [
+            "u-dw-1",
+            "u-dw-2",
+            "u-dw-3",
+            "u-dw-4",
+            "u-dw-5"
+          ],
+          "reservePlayerIds": []
+        },
+        {
+          "id": "team-alpha",
+          "name": "TEAM ALPHA",
+          "tag": "ALP",
+          "logo": "⚡",
+          "playersCount": 5,
+          "registeredAt": "17/09/2026 17:49",
+          "confirmed": true,
+          "lineupPlayerIds": [
+            "u-alp-1",
+            "u-alp-2",
+            "u-alp-3",
+            "u-alp-4"
+          ],
+          "reservePlayerIds": []
+        },
+        {
+          "id": "team-beta",
+          "name": "TEAM BETA",
+          "tag": "BTA",
+          "logo": "🎯",
+          "playersCount": 7,
+          "registeredAt": "18/09/2026 18:56",
+          "confirmed": true,
+          "lineupPlayerIds": [
+            "u-bta-1",
+            "u-bta-2",
+            "u-bta-3",
+            "u-bta-4"
+          ],
+          "reservePlayerIds": [
+            "u-bta-5"
+          ]
+        },
+        {
+          "id": "team-phantom",
+          "name": "PHANTOM SQUAD",
+          "tag": "PHX",
+          "logo": "👻",
+          "playersCount": 5,
+          "registeredAt": "19/09/2026 19:03",
+          "confirmed": false
+        },
+        {
+          "id": "team-redforce",
+          "name": "RED FORCE ESPORTS",
+          "tag": "RFE",
+          "logo": "🔴",
+          "playersCount": 5,
+          "registeredAt": "20/09/2026 10:10",
+          "confirmed": false
+        },
+        {
+          "id": "team-storm",
+          "name": "STORM TROOPERS",
+          "tag": "STM",
+          "logo": "⛈️",
+          "playersCount": 5,
+          "registeredAt": "21/09/2026 11:17",
+          "confirmed": true
+        },
+        {
+          "id": "team-nexus",
+          "name": "NEXUS GAMING",
+          "tag": "NEX",
+          "logo": "💠",
+          "playersCount": 5,
+          "registeredAt": "22/09/2026 12:24",
+          "confirmed": true
+        },
+        {
+          "id": "team-valkyrie",
+          "name": "VALKYRIE SA",
+          "tag": "VLK",
+          "logo": "🛡️",
+          "playersCount": 5,
+          "registeredAt": "23/09/2026 13:31",
+          "confirmed": true
+        },
+        {
+          "id": "team-bullet",
+          "name": "BULLET PROOF",
+          "tag": "BPF",
+          "logo": "💥",
+          "playersCount": 5,
+          "registeredAt": "24/09/2026 14:38",
+          "confirmed": false
+        },
+        {
+          "id": "team-apex",
+          "name": "APEX LEGENDS SA",
+          "tag": "APX",
+          "logo": "🦅",
+          "playersCount": 5,
+          "registeredAt": "10/09/2026 15:45",
+          "confirmed": true
+        },
+        {
+          "id": "team-titan",
+          "name": "TITAN BRASIL",
+          "tag": "TTN",
+          "logo": "⚔️",
+          "playersCount": 5,
+          "registeredAt": "11/09/2026 16:52",
+          "confirmed": true
+        },
+        {
+          "id": "team-iron",
+          "name": "IRON CLAN",
+          "tag": "IRN",
+          "logo": "⛓️",
+          "playersCount": 5,
+          "registeredAt": "12/09/2026 17:59",
+          "confirmed": false
+        },
+        {
+          "id": "team-blitz",
+          "name": "BLITZKRIEG",
+          "tag": "BLZ",
+          "logo": "⚡",
+          "playersCount": 5,
+          "registeredAt": "13/09/2026 18:06",
+          "confirmed": false
+        },
+        {
+          "id": "team-cobra",
+          "name": "COBRA VIPER",
+          "tag": "CBR",
+          "logo": "🐍",
+          "playersCount": 7,
+          "registeredAt": "14/09/2026 19:13",
+          "confirmed": false,
+          "lineupPlayerIds": [
+            "u-cbr-1",
+            "u-cbr-2",
+            "u-cbr-3",
+            "u-cbr-4",
+            "u-cbr-5"
+          ],
+          "reservePlayerIds": [
+            "u-cbr-6",
+            "u-cbr-7"
+          ]
+        },
+        {
+          "id": "team-shadow",
+          "name": "SHADOW RUNNERS",
+          "tag": "SRN",
+          "logo": "👤",
+          "playersCount": 5,
+          "registeredAt": "15/09/2026 10:20",
+          "confirmed": false
+        }
+      ],
+      "groups": [
+        {
+          "id": "elite03-group-a",
+          "name": "GRUPO A",
+          "standings": [
+            {
+              "teamId": "team-sk",
+              "teamName": "teamfrost",
+              "teamTag": "frost",
+              "teamLogo": "asset:assets/teams/teamfrost-logo.png",
+              "played": 2,
+              "wins": 2,
+              "draws": 0,
+              "losses": 0,
+              "roundsFor": 26,
+              "roundsAgainst": 14,
+              "points": 6
+            },
+            {
+              "teamId": "team-storm",
+              "teamName": "STORM TROOPERS",
+              "teamTag": "STM",
+              "teamLogo": "⛈️",
+              "played": 2,
+              "wins": 1,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 22,
+              "roundsAgainst": 20,
+              "points": 3
+            },
+            {
+              "teamId": "team-iron",
+              "teamName": "IRON CLAN",
+              "teamTag": "IRN",
+              "teamLogo": "⛓️",
+              "played": 2,
+              "wins": 1,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 19,
+              "roundsAgainst": 23,
+              "points": 3
+            },
+            {
+              "teamId": "team-shadow",
+              "teamName": "SHADOW RUNNERS",
+              "teamTag": "SRN",
+              "teamLogo": "👤",
+              "played": 2,
+              "wins": 0,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 12,
+              "roundsAgainst": 22,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "id": "elite03-group-b",
+          "name": "GRUPO B",
+          "standings": [
+            {
+              "teamId": "team-dw",
+              "teamName": "DARK WOLVES",
+              "teamTag": "DW",
+              "teamLogo": "🐺",
+              "played": 2,
+              "wins": 2,
+              "draws": 0,
+              "losses": 0,
+              "roundsFor": 26,
+              "roundsAgainst": 11,
+              "points": 6
+            },
+            {
+              "teamId": "team-valkyrie",
+              "teamName": "VALKYRIE SA",
+              "teamTag": "VLK",
+              "teamLogo": "🛡️",
+              "played": 2,
+              "wins": 1,
+              "draws": 1,
+              "losses": 0,
+              "roundsFor": 24,
+              "roundsAgainst": 18,
+              "points": 4
+            },
+            {
+              "teamId": "team-phantom",
+              "teamName": "PHANTOM SQUAD",
+              "teamTag": "PHX",
+              "teamLogo": "👻",
+              "played": 2,
+              "wins": 0,
+              "draws": 1,
+              "losses": 1,
+              "roundsFor": 17,
+              "roundsAgainst": 23,
+              "points": 1
+            },
+            {
+              "teamId": "team-blitz",
+              "teamName": "BLITZKRIEG",
+              "teamTag": "BLZ",
+              "teamLogo": "⚡",
+              "played": 2,
+              "wins": 0,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 13,
+              "roundsAgainst": 28,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "id": "elite03-group-c",
+          "name": "GRUPO C",
+          "standings": [
+            {
+              "teamId": "team-beta",
+              "teamName": "TEAM BETA",
+              "teamTag": "BTA",
+              "teamLogo": "🎯",
+              "played": 2,
+              "wins": 2,
+              "draws": 0,
+              "losses": 0,
+              "roundsFor": 26,
+              "roundsAgainst": 15,
+              "points": 6
+            },
+            {
+              "teamId": "team-apex",
+              "teamName": "APEX LEGENDS SA",
+              "teamTag": "APX",
+              "teamLogo": "🦅",
+              "played": 2,
+              "wins": 1,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 21,
+              "roundsAgainst": 19,
+              "points": 3
+            },
+            {
+              "teamId": "team-nexus",
+              "teamName": "NEXUS GAMING",
+              "teamTag": "NEX",
+              "teamLogo": "💠",
+              "played": 2,
+              "wins": 1,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 18,
+              "roundsAgainst": 22,
+              "points": 3
+            },
+            {
+              "teamId": "team-redforce",
+              "teamName": "RED FORCE ESPORTS",
+              "teamTag": "RFE",
+              "teamLogo": "🔴",
+              "played": 2,
+              "wins": 0,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 14,
+              "roundsAgainst": 23,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "id": "elite03-group-d",
+          "name": "GRUPO D",
+          "standings": [
+            {
+              "teamId": "team-alpha",
+              "teamName": "TEAM ALPHA",
+              "teamTag": "ALP",
+              "teamLogo": "⚡",
+              "played": 2,
+              "wins": 1,
+              "draws": 1,
+              "losses": 0,
+              "roundsFor": 25,
+              "roundsAgainst": 17,
+              "points": 4
+            },
+            {
+              "teamId": "team-titan",
+              "teamName": "TITAN BRASIL",
+              "teamTag": "TTN",
+              "teamLogo": "⚔️",
+              "played": 2,
+              "wins": 1,
+              "draws": 1,
+              "losses": 0,
+              "roundsFor": 23,
+              "roundsAgainst": 20,
+              "points": 4
+            },
+            {
+              "teamId": "team-bullet",
+              "teamName": "BULLET PROOF",
+              "teamTag": "BPF",
+              "teamLogo": "💥",
+              "played": 2,
+              "wins": 1,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 20,
+              "roundsAgainst": 21,
+              "points": 3
+            },
+            {
+              "teamId": "team-cobra",
+              "teamName": "COBRA VIPER",
+              "teamTag": "CBR",
+              "teamLogo": "🐍",
+              "played": 2,
+              "wins": 0,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 11,
+              "roundsAgainst": 21,
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "championTeam": {
+        "id": "team-sk",
+        "name": "teamfrost",
+        "tag": "frost",
+        "logo": "asset:assets/teams/teamfrost-logo.png"
+      },
+      "brackets": [
+        {
+          "id": "elite03-q1",
+          "round": "QUARTAS",
+          "matchNumber": 1,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-valkyrie",
+            "name": "VALKYRIE SA",
+            "tag": "VLK",
+            "logo": "🛡️",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "18 OUT - 19:00"
+        },
+        {
+          "id": "elite03-q2",
+          "round": "QUARTAS",
+          "matchNumber": 2,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "18 OUT - 20:30"
+        },
+        {
+          "id": "elite03-q3",
+          "round": "QUARTAS",
+          "matchNumber": 3,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-titan",
+            "name": "TITAN BRASIL",
+            "tag": "TTN",
+            "logo": "⚔️",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "19 OUT - 19:00"
+        },
+        {
+          "id": "elite03-q4",
+          "round": "QUARTAS",
+          "matchNumber": 4,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-apex",
+            "name": "APEX LEGENDS SA",
+            "tag": "APX",
+            "logo": "🦅",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "19 OUT - 20:30"
+        },
+        {
+          "id": "elite03-s1",
+          "round": "SEMIFINAL",
+          "matchNumber": 5,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 OUT - 19:00"
+        },
+        {
+          "id": "elite03-s2",
+          "round": "SEMIFINAL",
+          "matchNumber": 6,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 OUT - 21:00"
+        },
+        {
+          "id": "elite03-f1",
+          "round": "FINAL",
+          "matchNumber": 7,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 3,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "25 OUT - 20:00"
+        }
+      ],
+      "mapIds": [
+        "map-crossport",
+        "map-old-town",
+        "map-citycat",
+        "map-provence",
+        "map-depot5",
+        "map-depot3",
+        "map-dragonroad"
+      ]
+    },
+    {
+      "id": "tour-4",
+      "name": "SA ROOKIE SHOWDOWN",
+      "tag": "SAROOKIE",
+      "description": "Torneio exclusivo de entrada rápida para novas equipes e jogadores em ascensão. Formato rápido de tiro curto MD1 nas etapas iniciais.",
+      "status": "open",
+      "format": "MD1",
+      "structure": "single_elim",
+      "phaseFormats": {
+        "groups": "MD1",
+        "knockout": "MD1",
+        "final": "MD3"
+      },
+      "startDate": "18 OUT 2026",
+      "endDate": "22 OUT 2026",
+      "prizePool": "R$ 800",
+      "firstPlacePrize": "R$ 500",
+      "secondPlacePrize": "R$ 200",
+      "thirdPlacePrize": "R$ 100",
+      "maxTeams": 8,
+      "server": "Servidor Rookie SA #01",
+      "rules": [
+        {
+          "id": "rule-tour4-elegibilidade",
+          "title": "Elegibilidade",
+          "items": [
+            "Restrito para times sem títulos tier 1"
+          ]
+        }
+      ],
+      "registeredTeams": [
+        {
+          "id": "team-phantom",
+          "name": "PHANTOM SQUAD",
+          "tag": "PHX",
+          "logo": "👻",
+          "playersCount": 3,
+          "registeredAt": "16/09/2026 11:27",
+          "confirmed": false
+        },
+        {
+          "id": "team-redforce",
+          "name": "RED FORCE ESPORTS",
+          "tag": "RFE",
+          "logo": "🔴",
+          "playersCount": 2,
+          "registeredAt": "17/09/2026 12:34",
+          "confirmed": false
+        },
+        {
+          "id": "team-beta",
+          "name": "TEAM BETA",
+          "tag": "BTA",
+          "logo": "🎯",
+          "playersCount": 5,
+          "registeredAt": "18/09/2026 13:41",
+          "confirmed": true
+        }
+      ],
+      "brackets": [],
+      "mapIds": [
+        "map-crossport",
+        "map-old-town",
+        "map-citycat",
+        "map-provence",
+        "map-depot5",
+        "map-depot3",
+        "map-dragonroad"
+      ]
+    },
+    {
+      "id": "tour-mix",
+      "name": "SA MIX NIGHT #01",
+      "tag": "SAMIX",
+      "description": "Torneio MIX com inscrição individual: os jogadores aprovados são sorteados em times de 5 e disputam um mata-mata rápido.",
+      "status": "open",
+      "format": "MD1",
+      "structure": "mix_single_elim",
+      "phaseFormats": {
+        "groups": "MD1",
+        "knockout": "MD1",
+        "final": "MD3"
+      },
+      "startDate": "08 NOV 2026",
+      "endDate": "08 NOV 2026",
+      "prizePool": "R$ 500 + pontos de ranking",
+      "firstPlacePrize": "R$ 300 + 100 pontos",
+      "secondPlacePrize": "R$ 150 + 80 pontos",
+      "thirdPlacePrize": "R$ 50 + 60 pontos",
+      "prizeTiers": [
+        {
+          "id": "prize-mix-1",
+          "type": "single",
+          "from": 1,
+          "to": 1,
+          "reward": "R$ 300",
+          "points": 100
+        },
+        {
+          "id": "prize-mix-2",
+          "type": "single",
+          "from": 2,
+          "to": 2,
+          "reward": "R$ 150",
+          "points": 80
+        },
+        {
+          "id": "prize-mix-3",
+          "type": "single",
+          "from": 3,
+          "to": 3,
+          "reward": "R$ 50",
+          "points": 60
+        },
+        {
+          "id": "prize-mix-4",
+          "type": "range",
+          "from": 4,
+          "to": 5,
+          "reward": "",
+          "points": 30
+        }
+      ],
+      "maxTeams": 5,
+      "maxPlayers": 25,
+      "server": "Servidor MIX SA #01",
+      "rules": [
+        {
+          "id": "rule-tour-mix-geral",
+          "title": "MIX",
+          "items": [
+            "Inscrição individual, sujeita à aprovação da organização",
+            "Times de 5 sorteados entre os jogadores aprovados",
+            "Jogadores sem time no sorteio ficam na lista de espera"
+          ]
+        }
+      ],
+      "registeredTeams": [],
+      "playerEntries": [
+        {
+          "userId": "user-2",
+          "nickname": "SNIPER_VIPER",
+          "avatar": "asset:assets/players/player-2.webp",
+          "registeredAt": "10/10/2026 18:00",
+          "confirmed": true
+        },
+        {
+          "userId": "user-3",
+          "nickname": "GHOST_BR",
+          "avatar": "asset:assets/players/player-3.webp",
+          "registeredAt": "10/10/2026 19:07",
+          "confirmed": true
+        },
+        {
+          "userId": "user-4",
+          "nickname": "RED_BULLET",
+          "avatar": "asset:assets/players/player-4.webp",
+          "registeredAt": "10/10/2026 20:14",
+          "confirmed": true
+        },
+        {
+          "userId": "user-5",
+          "nickname": "SHADOW_SA",
+          "avatar": "asset:assets/players/player-5.webp",
+          "registeredAt": "10/10/2026 21:21",
+          "confirmed": true
+        },
+        {
+          "userId": "user-solo",
+          "nickname": "SOLO_STRIKER",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+          "registeredAt": "11/10/2026 18:28",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-1",
+          "nickname": "HEADHUNTER",
+          "registeredAt": "11/10/2026 19:35",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-2",
+          "nickname": "NIGHTFALL",
+          "registeredAt": "11/10/2026 20:42",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-3",
+          "nickname": "BLACKOUT_SA",
+          "registeredAt": "11/10/2026 21:49",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-4",
+          "nickname": "ZEUS_BR",
+          "registeredAt": "12/10/2026 18:56",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-5",
+          "nickname": "RAZOR",
+          "registeredAt": "12/10/2026 19:03",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-6",
+          "nickname": "VORTEX",
+          "registeredAt": "12/10/2026 20:10",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-7",
+          "nickname": "NOMAD",
+          "registeredAt": "12/10/2026 21:17",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-8",
+          "nickname": "KRAKEN",
+          "registeredAt": "13/10/2026 18:24",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-9",
+          "nickname": "PHOENIX_SA",
+          "registeredAt": "13/10/2026 19:31",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-10",
+          "nickname": "SPECTRE",
+          "registeredAt": "13/10/2026 20:38",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-11",
+          "nickname": "TITAN_X",
+          "registeredAt": "13/10/2026 21:45",
+          "confirmed": true
+        },
+        {
+          "userId": "mix-player-12",
+          "nickname": "ONE_TAP",
+          "registeredAt": "14/10/2026 18:52",
+          "confirmed": false
+        },
+        {
+          "userId": "mix-player-13",
+          "nickname": "DUSK",
+          "registeredAt": "14/10/2026 19:59",
+          "confirmed": false
+        },
+        {
+          "userId": "mix-player-14",
+          "nickname": "FALCON",
+          "registeredAt": "14/10/2026 20:06",
+          "confirmed": false
+        },
+        {
+          "userId": "mix-player-15",
+          "nickname": "MAVERICK",
+          "registeredAt": "14/10/2026 21:13",
+          "confirmed": false
+        }
+      ],
+      "brackets": [],
+      "mapIds": [
+        "map-crossport",
+        "map-old-town",
+        "map-citycat",
+        "map-provence",
+        "map-depot5",
+        "map-depot3",
+        "map-dragonroad"
+      ]
+    },
+    {
+      "id": "tour-5",
+      "name": "PRO INVITATIONAL SA 2026",
+      "tag": "SAINVITE",
+      "description": "Campeonato de elite encerrado no primeiro semestre de 2026. Batalhas históricas nos servidores de Sudden Attack.",
+      "status": "finished",
+      "format": "MD5",
+      "structure": "groups_single_elim",
+      "phaseFormats": {
+        "groups": "MD1",
+        "knockout": "MD3",
+        "final": "MD5"
+      },
+      "groupCount": 4,
+      "qualifyPerGroup": 2,
+      "startDate": "20 MAI 2026",
+      "endDate": "30 MAI 2026",
+      "prizePool": "R$ 1.200 + 50k Cache",
+      "firstPlacePrize": "R$ 800",
+      "secondPlacePrize": "R$ 400",
+      "thirdPlacePrize": "50k Cache para cada",
+      "maxTeams": 16,
+      "server": "Servidor Pro Invitational #01",
+      "rules": [
+        {
+          "id": "rule-tour5-convite",
+          "title": "Convite",
+          "items": [
+            "Somente equipes convidadas"
+          ]
+        }
+      ],
+      "registeredTeams": [
+        {
+          "id": "team-valkyrie",
+          "name": "VALKYRIE SA",
+          "tag": "VLK",
+          "logo": "🛡️",
+          "playersCount": 5,
+          "registeredAt": "19/09/2026 14:48",
+          "confirmed": true
+        },
+        {
+          "id": "team-cobra",
+          "name": "COBRA VIPER",
+          "tag": "CBR",
+          "logo": "🐍",
+          "playersCount": 5,
+          "registeredAt": "20/09/2026 15:55",
+          "confirmed": true
+        },
+        {
+          "id": "team-sk",
+          "name": "teamfrost",
+          "tag": "frost",
+          "logo": "asset:assets/teams/teamfrost-logo.png",
+          "playersCount": 5,
+          "registeredAt": "21/09/2026 16:02",
+          "confirmed": true
+        },
+        {
+          "id": "team-iron",
+          "name": "IRON CLAN",
+          "tag": "IRN",
+          "logo": "⛓️",
+          "playersCount": 5,
+          "registeredAt": "22/09/2026 17:09",
+          "confirmed": true
+        },
+        {
+          "id": "team-phantom",
+          "name": "PHANTOM SQUAD",
+          "tag": "PHX",
+          "logo": "👻",
+          "playersCount": 5,
+          "registeredAt": "23/09/2026 18:16",
+          "confirmed": true
+        },
+        {
+          "id": "team-apex",
+          "name": "APEX LEGENDS SA",
+          "tag": "APX",
+          "logo": "🦅",
+          "playersCount": 5,
+          "registeredAt": "24/09/2026 19:23",
+          "confirmed": true
+        },
+        {
+          "id": "team-beta",
+          "name": "TEAM BETA",
+          "tag": "BTA",
+          "logo": "🎯",
+          "playersCount": 5,
+          "registeredAt": "10/09/2026 10:30",
+          "confirmed": true
+        },
+        {
+          "id": "team-shadow",
+          "name": "SHADOW RUNNERS",
+          "tag": "SRN",
+          "logo": "👤",
+          "playersCount": 5,
+          "registeredAt": "11/09/2026 11:37",
+          "confirmed": true
+        },
+        {
+          "id": "team-storm",
+          "name": "STORM TROOPERS",
+          "tag": "STM",
+          "logo": "⛈️",
+          "playersCount": 5,
+          "registeredAt": "12/09/2026 12:44",
+          "confirmed": true
+        },
+        {
+          "id": "team-dw",
+          "name": "DARK WOLVES",
+          "tag": "DW",
+          "logo": "🐺",
+          "playersCount": 5,
+          "registeredAt": "13/09/2026 13:51",
+          "confirmed": true
+        },
+        {
+          "id": "team-blitz",
+          "name": "BLITZKRIEG",
+          "tag": "BLZ",
+          "logo": "⚡",
+          "playersCount": 5,
+          "registeredAt": "14/09/2026 14:58",
+          "confirmed": true
+        },
+        {
+          "id": "team-nexus",
+          "name": "NEXUS GAMING",
+          "tag": "NEX",
+          "logo": "💠",
+          "playersCount": 5,
+          "registeredAt": "15/09/2026 15:05",
+          "confirmed": true
+        },
+        {
+          "id": "team-alpha",
+          "name": "TEAM ALPHA",
+          "tag": "ALP",
+          "logo": "⚡",
+          "playersCount": 5,
+          "registeredAt": "16/09/2026 16:12",
+          "confirmed": true
+        },
+        {
+          "id": "team-bullet",
+          "name": "BULLET PROOF",
+          "tag": "BPF",
+          "logo": "💥",
+          "playersCount": 5,
+          "registeredAt": "17/09/2026 17:19",
+          "confirmed": true
+        },
+        {
+          "id": "team-redforce",
+          "name": "RED FORCE ESPORTS",
+          "tag": "RFE",
+          "logo": "🔴",
+          "playersCount": 5,
+          "registeredAt": "18/09/2026 18:26",
+          "confirmed": true
+        },
+        {
+          "id": "team-titan",
+          "name": "TITAN BRASIL",
+          "tag": "TTN",
+          "logo": "⚔️",
+          "playersCount": 5,
+          "registeredAt": "19/09/2026 19:33",
+          "confirmed": true
+        }
+      ],
+      "groups": [
+        {
+          "id": "group-a",
+          "name": "GRUPO A",
+          "standings": [
+            {
+              "teamId": "team-sk",
+              "teamName": "teamfrost",
+              "teamTag": "frost",
+              "teamLogo": "asset:assets/teams/teamfrost-logo.png",
+              "played": 3,
+              "wins": 3,
+              "draws": 0,
+              "losses": 0,
+              "roundsFor": 39,
+              "roundsAgainst": 18,
+              "points": 9
+            },
+            {
+              "teamId": "team-valkyrie",
+              "teamName": "VALKYRIE SA",
+              "teamTag": "VLK",
+              "teamLogo": "🛡️",
+              "played": 3,
+              "wins": 2,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 34,
+              "roundsAgainst": 25,
+              "points": 6
+            },
+            {
+              "teamId": "team-iron",
+              "teamName": "IRON CLAN",
+              "teamTag": "IRN",
+              "teamLogo": "⛓️",
+              "played": 3,
+              "wins": 1,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 26,
+              "roundsAgainst": 33,
+              "points": 3
+            },
+            {
+              "teamId": "team-cobra",
+              "teamName": "COBRA VIPER",
+              "teamTag": "CBR",
+              "teamLogo": "🐍",
+              "played": 3,
+              "wins": 0,
+              "draws": 0,
+              "losses": 3,
+              "roundsFor": 17,
+              "roundsAgainst": 40,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "id": "group-b",
+          "name": "GRUPO B",
+          "standings": [
+            {
+              "teamId": "team-dw",
+              "teamName": "DARK WOLVES",
+              "teamTag": "DW",
+              "teamLogo": "🐺",
+              "played": 3,
+              "wins": 3,
+              "draws": 0,
+              "losses": 0,
+              "roundsFor": 38,
+              "roundsAgainst": 19,
+              "points": 9
+            },
+            {
+              "teamId": "team-apex",
+              "teamName": "APEX LEGENDS SA",
+              "teamTag": "APX",
+              "teamLogo": "🦅",
+              "played": 3,
+              "wins": 2,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 31,
+              "roundsAgainst": 28,
+              "points": 6
+            },
+            {
+              "teamId": "team-phantom",
+              "teamName": "PHANTOM SQUAD",
+              "teamTag": "PHX",
+              "teamLogo": "👻",
+              "played": 3,
+              "wins": 1,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 27,
+              "roundsAgainst": 32,
+              "points": 3
+            },
+            {
+              "teamId": "team-shadow",
+              "teamName": "SHADOW RUNNERS",
+              "teamTag": "SRN",
+              "teamLogo": "👤",
+              "played": 3,
+              "wins": 0,
+              "draws": 0,
+              "losses": 3,
+              "roundsFor": 20,
+              "roundsAgainst": 37,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "id": "group-c",
+          "name": "GRUPO C",
+          "standings": [
+            {
+              "teamId": "team-beta",
+              "teamName": "TEAM BETA",
+              "teamTag": "BTA",
+              "teamLogo": "🎯",
+              "played": 3,
+              "wins": 2,
+              "draws": 1,
+              "losses": 0,
+              "roundsFor": 35,
+              "roundsAgainst": 24,
+              "points": 7
+            },
+            {
+              "teamId": "team-storm",
+              "teamName": "STORM TROOPERS",
+              "teamTag": "STM",
+              "teamLogo": "⛈️",
+              "played": 3,
+              "wins": 2,
+              "draws": 0,
+              "losses": 1,
+              "roundsFor": 33,
+              "roundsAgainst": 27,
+              "points": 6
+            },
+            {
+              "teamId": "team-blitz",
+              "teamName": "BLITZKRIEG",
+              "teamTag": "BLZ",
+              "teamLogo": "⚡",
+              "played": 3,
+              "wins": 1,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 25,
+              "roundsAgainst": 31,
+              "points": 3
+            },
+            {
+              "teamId": "team-nexus",
+              "teamName": "NEXUS GAMING",
+              "teamTag": "NEX",
+              "teamLogo": "💠",
+              "played": 3,
+              "wins": 0,
+              "draws": 1,
+              "losses": 2,
+              "roundsFor": 22,
+              "roundsAgainst": 33,
+              "points": 1
+            }
+          ]
+        },
+        {
+          "id": "group-d",
+          "name": "GRUPO D",
+          "standings": [
+            {
+              "teamId": "team-alpha",
+              "teamName": "TEAM ALPHA",
+              "teamTag": "ALP",
+              "teamLogo": "⚡",
+              "played": 3,
+              "wins": 3,
+              "draws": 0,
+              "losses": 0,
+              "roundsFor": 36,
+              "roundsAgainst": 21,
+              "points": 9
+            },
+            {
+              "teamId": "team-titan",
+              "teamName": "TITAN BRASIL",
+              "teamTag": "TTN",
+              "teamLogo": "⚔️",
+              "played": 3,
+              "wins": 1,
+              "draws": 1,
+              "losses": 1,
+              "roundsFor": 29,
+              "roundsAgainst": 28,
+              "points": 4
+            },
+            {
+              "teamId": "team-bullet",
+              "teamName": "BULLET PROOF",
+              "teamTag": "BPF",
+              "teamLogo": "💥",
+              "played": 3,
+              "wins": 1,
+              "draws": 0,
+              "losses": 2,
+              "roundsFor": 24,
+              "roundsAgainst": 30,
+              "points": 3
+            },
+            {
+              "teamId": "team-redforce",
+              "teamName": "RED FORCE ESPORTS",
+              "teamTag": "RFE",
+              "teamLogo": "🔴",
+              "played": 3,
+              "wins": 0,
+              "draws": 1,
+              "losses": 2,
+              "roundsFor": 19,
+              "roundsAgainst": 29,
+              "points": 1
+            }
+          ]
+        }
+      ],
+      "matches": [
+        {
+          "id": "m-ga-1",
+          "phase": "GRUPO A",
+          "matchNumber": 1,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-cobra",
+            "name": "COBRA VIPER",
+            "tag": "CBR",
+            "logo": "🐍",
+            "score": 5,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 MAI - 18:00",
+          "map": "Crossport",
+          "chatMessages": [
+            {
+              "id": "chat-mga1-1",
+              "userId": "user-1",
+              "nickname": "KEVUZIN",
+              "isAdmin": true,
+              "text": "Time pronto. Servidor liberado?",
+              "sentAt": "20/05/2026 17:52"
+            },
+            {
+              "id": "chat-mga1-2",
+              "userId": "u-cbr-1",
+              "nickname": "VENOM_CBR",
+              "text": "CBR online. Vamos iniciar o veto.",
+              "sentAt": "20/05/2026 17:54"
+            },
+            {
+              "id": "chat-mga1-3",
+              "userId": "user-1",
+              "nickname": "KEVUZIN",
+              "isAdmin": true,
+              "text": "GG, placar 13x5 Crossport.",
+              "sentAt": "20/05/2026 18:41"
+            }
+          ]
+        },
+        {
+          "id": "m-ga-2",
+          "phase": "GRUPO A",
+          "matchNumber": 2,
+          "team1": {
+            "id": "team-valkyrie",
+            "name": "VALKYRIE SA",
+            "tag": "VLK",
+            "logo": "🛡️",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-iron",
+            "name": "IRON CLAN",
+            "tag": "IRN",
+            "logo": "⛓️",
+            "score": 9,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 MAI - 19:00",
+          "map": "DragonRoad"
+        },
+        {
+          "id": "m-ga-3",
+          "phase": "GRUPO A",
+          "matchNumber": 3,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-iron",
+            "name": "IRON CLAN",
+            "tag": "IRN",
+            "logo": "⛓️",
+            "score": 7,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 18:00",
+          "map": "CityCat"
+        },
+        {
+          "id": "m-ga-4",
+          "phase": "GRUPO A",
+          "matchNumber": 4,
+          "team1": {
+            "id": "team-valkyrie",
+            "name": "VALKYRIE SA",
+            "tag": "VLK",
+            "logo": "🛡️",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-cobra",
+            "name": "COBRA VIPER",
+            "tag": "CBR",
+            "logo": "🐍",
+            "score": 6,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 19:00",
+          "map": "Old town"
+        },
+        {
+          "id": "m-ga-5",
+          "phase": "GRUPO A",
+          "matchNumber": 5,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-valkyrie",
+            "name": "VALKYRIE SA",
+            "tag": "VLK",
+            "logo": "🛡️",
+            "score": 8,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 18:00",
+          "map": "Provence"
+        },
+        {
+          "id": "m-ga-6",
+          "phase": "GRUPO A",
+          "matchNumber": 6,
+          "team1": {
+            "id": "team-iron",
+            "name": "IRON CLAN",
+            "tag": "IRN",
+            "logo": "⛓️",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-cobra",
+            "name": "COBRA VIPER",
+            "tag": "CBR",
+            "logo": "🐍",
+            "score": 6,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 19:00",
+          "map": "Crossport"
+        },
+        {
+          "id": "m-gb-1",
+          "phase": "GRUPO B",
+          "matchNumber": 7,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-shadow",
+            "name": "SHADOW RUNNERS",
+            "tag": "SRN",
+            "logo": "👤",
+            "score": 6,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 MAI - 20:00",
+          "map": "DragonRoad"
+        },
+        {
+          "id": "m-gb-2",
+          "phase": "GRUPO B",
+          "matchNumber": 8,
+          "team1": {
+            "id": "team-apex",
+            "name": "APEX LEGENDS SA",
+            "tag": "APX",
+            "logo": "🦅",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-phantom",
+            "name": "PHANTOM SQUAD",
+            "tag": "PHX",
+            "logo": "👻",
+            "score": 10,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 MAI - 21:00",
+          "map": "CityCat"
+        },
+        {
+          "id": "m-gb-3",
+          "phase": "GRUPO B",
+          "matchNumber": 9,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-phantom",
+            "name": "PHANTOM SQUAD",
+            "tag": "PHX",
+            "logo": "👻",
+            "score": 8,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 20:00",
+          "map": "Old town"
+        },
+        {
+          "id": "m-gb-4",
+          "phase": "GRUPO B",
+          "matchNumber": 10,
+          "team1": {
+            "id": "team-apex",
+            "name": "APEX LEGENDS SA",
+            "tag": "APX",
+            "logo": "🦅",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-shadow",
+            "name": "SHADOW RUNNERS",
+            "tag": "SRN",
+            "logo": "👤",
+            "score": 7,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 21:00",
+          "map": "Provence"
+        },
+        {
+          "id": "m-gb-5",
+          "phase": "GRUPO B",
+          "matchNumber": 11,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-apex",
+            "name": "APEX LEGENDS SA",
+            "tag": "APX",
+            "logo": "🦅",
+            "score": 9,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 20:00",
+          "map": "Crossport"
+        },
+        {
+          "id": "m-gb-6",
+          "phase": "GRUPO B",
+          "matchNumber": 12,
+          "team1": {
+            "id": "team-phantom",
+            "name": "PHANTOM SQUAD",
+            "tag": "PHX",
+            "logo": "👻",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-shadow",
+            "name": "SHADOW RUNNERS",
+            "tag": "SRN",
+            "logo": "👤",
+            "score": 7,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 21:00",
+          "map": "DragonRoad"
+        },
+        {
+          "id": "m-gc-1",
+          "phase": "GRUPO C",
+          "matchNumber": 13,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-nexus",
+            "name": "NEXUS GAMING",
+            "tag": "NEX",
+            "logo": "💠",
+            "score": 8,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 MAI - 22:00",
+          "map": "CityCat"
+        },
+        {
+          "id": "m-gc-2",
+          "phase": "GRUPO C",
+          "matchNumber": 14,
+          "team1": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-blitz",
+            "name": "BLITZKRIEG",
+            "tag": "BLZ",
+            "logo": "⚡",
+            "score": 9,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "20 MAI - 23:00",
+          "map": "Old town"
+        },
+        {
+          "id": "m-gc-3",
+          "phase": "GRUPO C",
+          "matchNumber": 15,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-blitz",
+            "name": "BLITZKRIEG",
+            "tag": "BLZ",
+            "logo": "⚡",
+            "score": 7,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 22:00",
+          "map": "Provence"
+        },
+        {
+          "id": "m-gc-4",
+          "phase": "GRUPO C",
+          "matchNumber": 16,
+          "team1": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-nexus",
+            "name": "NEXUS GAMING",
+            "tag": "NEX",
+            "logo": "💠",
+            "score": 8,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 23:00",
+          "map": "Crossport"
+        },
+        {
+          "id": "m-gc-5",
+          "phase": "GRUPO C",
+          "matchNumber": 17,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 13,
+            "isWinner": false
+          },
+          "team2": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 13,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 22:00",
+          "map": "DragonRoad"
+        },
+        {
+          "id": "m-gc-6",
+          "phase": "GRUPO C",
+          "matchNumber": 18,
+          "team1": {
+            "id": "team-blitz",
+            "name": "BLITZKRIEG",
+            "tag": "BLZ",
+            "logo": "⚡",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-nexus",
+            "name": "NEXUS GAMING",
+            "tag": "NEX",
+            "logo": "💠",
+            "score": 9,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 23:00",
+          "map": "CityCat"
+        },
+        {
+          "id": "m-gd-1",
+          "phase": "GRUPO D",
+          "matchNumber": 19,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-redforce",
+            "name": "RED FORCE ESPORTS",
+            "tag": "RFE",
+            "logo": "🔴",
+            "score": 6,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 16:00",
+          "map": "Old town"
+        },
+        {
+          "id": "m-gd-2",
+          "phase": "GRUPO D",
+          "matchNumber": 20,
+          "team1": {
+            "id": "team-titan",
+            "name": "TITAN BRASIL",
+            "tag": "TTN",
+            "logo": "⚔️",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-bullet",
+            "name": "BULLET PROOF",
+            "tag": "BPF",
+            "logo": "💥",
+            "score": 10,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "21 MAI - 17:00",
+          "map": "Provence"
+        },
+        {
+          "id": "m-gd-3",
+          "phase": "GRUPO D",
+          "matchNumber": 21,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-bullet",
+            "name": "BULLET PROOF",
+            "tag": "BPF",
+            "logo": "💥",
+            "score": 8,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 16:00",
+          "map": "Crossport"
+        },
+        {
+          "id": "m-gd-4",
+          "phase": "GRUPO D",
+          "matchNumber": 22,
+          "team1": {
+            "id": "team-titan",
+            "name": "TITAN BRASIL",
+            "tag": "TTN",
+            "logo": "⚔️",
+            "score": 13,
+            "isWinner": false
+          },
+          "team2": {
+            "id": "team-redforce",
+            "name": "RED FORCE ESPORTS",
+            "tag": "RFE",
+            "logo": "🔴",
+            "score": 13,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "22 MAI - 17:00",
+          "map": "DragonRoad"
+        },
+        {
+          "id": "m-gd-5",
+          "phase": "GRUPO D",
+          "matchNumber": 23,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-titan",
+            "name": "TITAN BRASIL",
+            "tag": "TTN",
+            "logo": "⚔️",
+            "score": 7,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "23 MAI - 18:00",
+          "map": "CityCat"
+        },
+        {
+          "id": "m-gd-6",
+          "phase": "GRUPO D",
+          "matchNumber": 24,
+          "team1": {
+            "id": "team-bullet",
+            "name": "BULLET PROOF",
+            "tag": "BPF",
+            "logo": "💥",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-redforce",
+            "name": "RED FORCE ESPORTS",
+            "tag": "RFE",
+            "logo": "🔴",
+            "score": 9,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "23 MAI - 19:00",
+          "map": "Old town"
+        },
+        {
+          "id": "m-sk-phx",
+          "phase": "FASE DE GRUPOS",
+          "matchNumber": 25,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 13,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-phantom",
+            "name": "PHANTOM SQUAD",
+            "tag": "PHX",
+            "logo": "👻",
+            "score": 7,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "26 MAI - 20:00",
+          "map": "Crossport",
+          "format": "MD1"
+        }
+      ],
+      "championTeam": {
+        "id": "team-sk",
+        "name": "teamfrost",
+        "tag": "frost",
+        "logo": "asset:assets/teams/teamfrost-logo.png"
+      },
+      "brackets": [
+        {
+          "id": "b-inv-o1",
+          "round": "OITAVAS",
+          "matchNumber": 1,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-iron",
+            "name": "IRON CLAN",
+            "tag": "IRN",
+            "logo": "⛓️",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "24 MAI - 18:00"
+        },
+        {
+          "id": "b-inv-o2",
+          "round": "OITAVAS",
+          "matchNumber": 2,
+          "team1": {
+            "id": "team-valkyrie",
+            "name": "VALKYRIE SA",
+            "tag": "VLK",
+            "logo": "🛡️",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-cobra",
+            "name": "COBRA VIPER",
+            "tag": "CBR",
+            "logo": "🐍",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "24 MAI - 19:00"
+        },
+        {
+          "id": "b-inv-o3",
+          "round": "OITAVAS",
+          "matchNumber": 3,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-shadow",
+            "name": "SHADOW RUNNERS",
+            "tag": "SRN",
+            "logo": "👤",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "24 MAI - 20:00"
+        },
+        {
+          "id": "b-inv-o4",
+          "round": "OITAVAS",
+          "matchNumber": 4,
+          "team1": {
+            "id": "team-apex",
+            "name": "APEX LEGENDS SA",
+            "tag": "APX",
+            "logo": "🦅",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-phantom",
+            "name": "PHANTOM SQUAD",
+            "tag": "PHX",
+            "logo": "👻",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "24 MAI - 21:00"
+        },
+        {
+          "id": "b-inv-o5",
+          "round": "OITAVAS",
+          "matchNumber": 5,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-nexus",
+            "name": "NEXUS GAMING",
+            "tag": "NEX",
+            "logo": "💠",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "25 MAI - 18:00"
+        },
+        {
+          "id": "b-inv-o6",
+          "round": "OITAVAS",
+          "matchNumber": 6,
+          "team1": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-blitz",
+            "name": "BLITZKRIEG",
+            "tag": "BLZ",
+            "logo": "⚡",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "25 MAI - 19:00"
+        },
+        {
+          "id": "b-inv-o7",
+          "round": "OITAVAS",
+          "matchNumber": 7,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-redforce",
+            "name": "RED FORCE ESPORTS",
+            "tag": "RFE",
+            "logo": "🔴",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "25 MAI - 20:00"
+        },
+        {
+          "id": "b-inv-o8",
+          "round": "OITAVAS",
+          "matchNumber": 8,
+          "team1": {
+            "id": "team-titan",
+            "name": "TITAN BRASIL",
+            "tag": "TTN",
+            "logo": "⚔️",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-bullet",
+            "name": "BULLET PROOF",
+            "tag": "BPF",
+            "logo": "💥",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "25 MAI - 21:00"
+        },
+        {
+          "id": "b-inv-q1",
+          "round": "QUARTAS",
+          "matchNumber": 9,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-valkyrie",
+            "name": "VALKYRIE SA",
+            "tag": "VLK",
+            "logo": "🛡️",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "27 MAI - 19:00"
+        },
+        {
+          "id": "b-inv-q2",
+          "round": "QUARTAS",
+          "matchNumber": 10,
+          "team1": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-apex",
+            "name": "APEX LEGENDS SA",
+            "tag": "APX",
+            "logo": "🦅",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "27 MAI - 20:30"
+        },
+        {
+          "id": "b-inv-q3",
+          "round": "QUARTAS",
+          "matchNumber": 11,
+          "team1": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-storm",
+            "name": "STORM TROOPERS",
+            "tag": "STM",
+            "logo": "⛈️",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "27 MAI - 22:00"
+        },
+        {
+          "id": "b-inv-q4",
+          "round": "QUARTAS",
+          "matchNumber": 12,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-titan",
+            "name": "TITAN BRASIL",
+            "tag": "TTN",
+            "logo": "⚔️",
+            "score": 0,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "27 MAI - 23:30"
+        },
+        {
+          "id": "b-inv-s1",
+          "round": "SEMIFINAL",
+          "matchNumber": 13,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-dw",
+            "name": "DARK WOLVES",
+            "tag": "DW",
+            "logo": "🐺",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "29 MAI - 19:00"
+        },
+        {
+          "id": "b-inv-s2",
+          "round": "SEMIFINAL",
+          "matchNumber": 14,
+          "team1": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 2,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-beta",
+            "name": "TEAM BETA",
+            "tag": "BTA",
+            "logo": "🎯",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "29 MAI - 21:00"
+        },
+        {
+          "id": "b-inv-f",
+          "round": "FINAL",
+          "matchNumber": 15,
+          "team1": {
+            "id": "team-sk",
+            "name": "teamfrost",
+            "tag": "frost",
+            "logo": "asset:assets/teams/teamfrost-logo.png",
+            "score": 3,
+            "isWinner": true
+          },
+          "team2": {
+            "id": "team-alpha",
+            "name": "TEAM ALPHA",
+            "tag": "ALP",
+            "logo": "⚡",
+            "score": 1,
+            "isWinner": false
+          },
+          "status": "COMPLETED",
+          "date": "30 MAI - 20:00"
+        }
+      ],
+      "mapIds": [
+        "map-crossport",
+        "map-old-town",
+        "map-citycat",
+        "map-provence",
+        "map-depot5",
+        "map-depot3",
+        "map-dragonroad"
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "id": "map-crossport",
+      "name": "Crossport",
+      "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=640&h=360&fit=crop&q=70"
+    },
+    {
+      "id": "map-old-town",
+      "name": "Old town",
+      "image": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=640&h=360&fit=crop&q=70"
+    },
+    {
+      "id": "map-citycat",
+      "name": "CityCat",
+      "image": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=640&h=360&fit=crop&q=70"
+    },
+    {
+      "id": "map-provence",
+      "name": "Provence",
+      "image": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=640&h=360&fit=crop&q=70"
+    },
+    {
+      "id": "map-depot5",
+      "name": "Depot5",
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=640&h=360&fit=crop&q=70"
+    },
+    {
+      "id": "map-depot3",
+      "name": "Depot3",
+      "image": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=640&h=360&fit=crop&q=70"
+    },
+    {
+      "id": "map-dragonroad",
+      "name": "DragonRoad",
+      "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=640&h=360&fit=crop&q=70"
+    }
+  ],
+  "friends": [
+    {
+      "id": "friend-1",
+      "userId": "user-2",
+      "nickname": "SNIPER_VIPER",
+      "name": "Gabriel Santos",
+      "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+      "status": "online"
+    },
+    {
+      "id": "friend-2",
+      "userId": "user-3",
+      "nickname": "GHOST_BR",
+      "name": "Lucas Rocha",
+      "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-3",
+      "userId": "user-4",
+      "nickname": "RED_BULLET",
+      "name": "Felipe Mendes",
+      "avatar": "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-4",
+      "userId": "user-5",
+      "nickname": "SHADOW_SA",
+      "name": "Thiago Moura",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-5",
+      "userId": "user-6",
+      "nickname": "FLASH_SK",
+      "name": "Bruno Alves",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-6",
+      "userId": "user-7",
+      "nickname": "CLUTCH_SK",
+      "name": "Pedro Henrique",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-7",
+      "userId": "user-8",
+      "nickname": "NOVA_SK",
+      "name": "Rafael Souza",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-8",
+      "userId": "user-9",
+      "nickname": "DRIFT_SK",
+      "name": "Igor Campos",
+      "avatar": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    },
+    {
+      "id": "friend-9",
+      "userId": "user-10",
+      "nickname": "PIXEL_SK",
+      "name": "André Lima",
+      "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "status": "offline"
+    }
+  ],
+  "chats": {
+    "friend-1": [
+      {
+        "id": "msg-1",
+        "fromId": "friend-1",
+        "text": "Bora treinar pra próxima? Crossport tá no pool.",
+        "time": "21:14"
+      },
+      {
+        "id": "msg-2",
+        "fromId": "me",
+        "text": "Fechou. Te encontro no lobby em 10.",
+        "time": "21:16"
+      }
+    ],
+    "friend-2": [
+      {
+        "id": "msg-3",
+        "fromId": "friend-2",
+        "text": "Vi o resultado do grupo. Massa demais.",
+        "time": "18:02"
+      }
+    ]
+  },
+  "feed": [
+    {
+      "id": "post-1",
+      "authorId": "user-1",
+      "text": "Classificados para a final da SUDDEN ATTACK CUP #01! 🔥\n\nSemana inteira de treino tático valeu a pena. Obrigado a todo mundo que acompanhou a live — domingo tem mais, 20h, transmissão oficial.",
+      "images": [
+        "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&q=80&auto=format&fit=crop"
+      ],
+      "likedBy": [
+        "user-2",
+        "user-3",
+        "user-4",
+        "user-5",
+        "user-solo"
+      ],
+      "comments": [
+        {
+          "id": "c-1",
+          "authorId": "user-2",
+          "text": "Partida absurda contra a Dark Wolves. Aquele clutch no último round foi insano!",
+          "createdAt": "2026-10-31T21:24:50.935Z",
+          "likedBy": [
+            "user-1",
+            "user-3"
+          ]
+        },
+        {
+          "id": "c-1-r1",
+          "authorId": "user-1",
+          "parentId": "c-1",
+          "text": "@SNIPER_VIPER valeu! A call do round final foi sua, mérito do time todo 💪",
+          "createdAt": "2026-10-31T21:29:50.935Z",
+          "likedBy": [
+            "user-2"
+          ]
+        },
+        {
+          "id": "c-1-r2",
+          "authorId": "user-3",
+          "parentId": "c-1",
+          "text": "Ainda tô tremendo com aquele 1v3 😂",
+          "createdAt": "2026-10-31T21:34:50.935Z",
+          "likedBy": []
+        },
+        {
+          "id": "c-2",
+          "authorId": "user-solo",
+          "text": "Boa sorte na final, vou assistir!",
+          "createdAt": "2026-10-31T21:39:50.935Z",
+          "likedBy": []
+        }
+      ],
+      "createdAt": "2026-10-31T21:12:50.935Z"
+    },
+    {
+      "id": "post-2",
+      "authorId": "user-3",
+      "text": "Qual mapa vocês preferem para as partidas MD1 da próxima temporada?",
+      "images": [],
+      "poll": {
+        "options": [
+          {
+            "id": "opt-1",
+            "text": "Crossport",
+            "voterIds": [
+              "user-1",
+              "user-4",
+              "user-5"
+            ]
+          },
+          {
+            "id": "opt-2",
+            "text": "DragonRoad",
+            "voterIds": [
+              "user-2",
+              "user-solo"
+            ]
+          },
+          {
+            "id": "opt-3",
+            "text": "Provence",
+            "voterIds": [
+              "user-3"
+            ]
+          },
+          {
+            "id": "opt-4",
+            "text": "Third Tunnel",
+            "voterIds": []
+          }
+        ],
+        "endsAt": "2026-11-03T03:04:50.935Z"
+      },
+      "likedBy": [
+        "user-1",
+        "user-4"
+      ],
+      "comments": [
+        {
+          "id": "c-3",
+          "authorId": "user-4",
+          "text": "Crossport sempre. Mapa mais equilibrado pra rifle e sniper.",
+          "createdAt": "2026-10-31T20:04:50.935Z",
+          "likedBy": [
+            "user-1"
+          ]
+        }
+      ],
+      "createdAt": "2026-10-31T19:04:50.935Z"
+    },
+    {
+      "id": "post-live",
+      "authorId": "user-2",
+      "text": "Live rolando agora com o pessoal do teamfrost! Chega aí que tem treino aberto e sorteio de skin 🎮",
+      "images": [],
+      "link": {
+        "url": "https://www.twitch.tv/gaules",
+        "provider": "twitch",
+        "kind": "live",
+        "title": "gaules ao vivo na Twitch",
+        "author": "gaules",
+        "thumbnail": "https://static-cdn.jtvnw.net/previews-ttv/live_user_gaules-1280x720.jpg",
+        "embedUrl": "https://player.twitch.tv/?channel=gaules&autoplay=true"
+      },
+      "likedBy": [
+        "user-1",
+        "user-3"
+      ],
+      "comments": [],
+      "createdAt": "2026-10-31T20:34:50.935Z"
+    },
+    {
+      "id": "post-video",
+      "authorId": "user-4",
+      "text": "Curiosidade do dia: o primeiro vídeo da história do YouTube 😂 #historia",
+      "images": [],
+      "link": {
+        "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        "provider": "youtube",
+        "kind": "video",
+        "title": "Me at the zoo",
+        "author": "jawed",
+        "thumbnail": "https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?autoplay=1&rel=0"
+      },
+      "likedBy": [
+        "user-5"
+      ],
+      "comments": [],
+      "createdAt": "2026-10-31T18:04:50.935Z"
+    },
+    {
+      "id": "post-3",
+      "authorId": "user-solo",
+      "text": "Procurando time para o SA ROOKIE SHOWDOWN! Jogo de RIFLE, K/D 1.3, disponível à noite e fins de semana. Quem tiver vaga chama no chat 🎯",
+      "images": [],
+      "likedBy": [
+        "user-5"
+      ],
+      "comments": [],
+      "createdAt": "2026-10-31T16:04:50.935Z"
+    },
+    {
+      "id": "post-4",
+      "authorId": "user-2",
+      "text": "Setup novo pronto para a temporada. Bora subir no ranking!",
+      "images": [
+        "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=1200&q=80&auto=format&fit=crop"
+      ],
+      "likedBy": [
+        "user-1",
+        "user-3",
+        "user-5"
+      ],
+      "comments": [
+        {
+          "id": "c-4",
+          "authorId": "user-5",
+          "text": "Que monitor é esse? Tá muito limpo!",
+          "createdAt": "2026-10-31T02:04:50.935Z",
+          "likedBy": []
+        },
+        {
+          "id": "c-5",
+          "authorId": "user-2",
+          "parentId": "c-4",
+          "text": "@SHADOW_SA 240Hz, fez diferença demais no flick 😅",
+          "createdAt": "2026-10-31T03:04:50.935Z",
+          "likedBy": [
+            "user-5"
+          ]
+        }
+      ],
+      "createdAt": "2026-10-30T22:04:50.935Z"
+    },
+    {
+      "id": "post-5",
+      "authorId": "user-5",
+      "text": "Quem vai jogar o SA MIX NIGHT #01? Melhor formato pra conhecer gente nova da comunidade.",
+      "images": [],
+      "poll": {
+        "options": [
+          {
+            "id": "opt-5",
+            "text": "Já estou inscrito",
+            "voterIds": [
+              "user-1",
+              "user-solo"
+            ]
+          },
+          {
+            "id": "opt-6",
+            "text": "Vou me inscrever",
+            "voterIds": [
+              "user-3"
+            ]
+          },
+          {
+            "id": "opt-7",
+            "text": "Só vou assistir",
+            "voterIds": [
+              "user-4"
+            ]
+          }
+        ],
+        "endsAt": "2026-10-31T20:04:50.935Z"
+      },
+      "likedBy": [
+        "user-solo"
+      ],
+      "comments": [],
+      "createdAt": "2026-10-28T22:04:50.935Z"
+    },
+    {
+      "id": "post-6",
+      "authorId": "user-4",
+      "text": "Highlight da semana: ace de faca no Provence. Ninguém acreditou na call 😂",
+      "images": [
+        "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&q=80&auto=format&fit=crop"
+      ],
+      "likedBy": [
+        "user-1",
+        "user-2",
+        "user-3"
+      ],
+      "comments": [],
+      "createdAt": "2026-10-27T22:04:50.935Z"
+    }
+  ]
+}

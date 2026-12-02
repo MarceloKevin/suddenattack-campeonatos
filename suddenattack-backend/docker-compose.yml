@@ -1,0 +1,76 @@
+name: suddenattack
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: suddenattack
+      POSTGRES_PASSWORD: suddenattack
+      POSTGRES_DB: suddenattack
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U suddenattack -d suddenattack']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # As imagens oficiais minio/minio e minio/mc deixaram de ser publicadas (Docker Hub e quay.io).
+  # pgsty/* é o fork comunitário mantido pelo Pigsty: mesmo binário, CLI e variáveis.
+  minio:
+    image: pgsty/minio:latest
+    restart: unless-stopped
+    command: ['server', '/data', '--console-address', ':9001']
+    environment:
+      MINIO_ROOT_USER: suddenattack
+      MINIO_ROOT_PASSWORD: suddenattack-minio
+    ports:
+      - '9000:9000' # API S3
+      - '9001:9001' # console web
+    volumes:
+      - minio-data:/data
+
+  # Espera o MinIO responder, cria o bucket (idempotente) com leitura anônima e encerra.
+  minio-init:
+    image: pgsty/mc:latest
+    depends_on:
+      - minio
+    restart: 'no'
+    environment:
+      MINIO_ROOT_USER: suddenattack
+      MINIO_ROOT_PASSWORD: suddenattack-minio
+      S3_BUCKET: suddenattack
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        until mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" >/dev/null 2>&1; do
+          echo "Aguardando o MinIO..."
+          sleep 1
+        done
+        mc mb --ignore-existing "local/$$S3_BUCKET"
+        mc anonymous set download "local/$$S3_BUCKET"
+        echo "Bucket $$S3_BUCKET pronto."
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:

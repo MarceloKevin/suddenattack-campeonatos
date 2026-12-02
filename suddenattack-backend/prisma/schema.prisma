@@ -1,0 +1,1076 @@
+// Convenções de modelagem: AGENTS.md §8 (Prisma) e §11 (mapa do domínio).
+// - Nomes de tabelas/colunas em snake_case via @@map/@map; IDs cuid; datas timestamptz.
+// - Nome, tag, logo, nickname e avatar vivem só em User/Team; as demais tabelas guardam IDs.
+// - CHECK constraints não são expressáveis no Prisma: estão no SQL da migration inicial
+//   (prisma/migrations/*_init/migration.sql, seção "CHECK constraints").
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = "js"
+  previewFeatures     = ["partialIndexes", "postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [citext]
+}
+
+// =====================================================================================
+// Enums
+// =====================================================================================
+
+enum UserType {
+  admin_master
+  admin_full
+  admin
+  streamer
+  player
+
+  @@map("user_type")
+}
+
+enum UserStatus {
+  online
+  in_game @map("in-game")
+  offline
+
+  @@map("user_status")
+}
+
+enum InGameRole {
+  RIFLE
+  SNA
+
+  @@map("in_game_role")
+}
+
+enum TeamRole {
+  CAPITAO
+  PLAYER
+  RESERVA
+  COACH
+
+  @@map("team_role")
+}
+
+enum RosterSlot {
+  LINEUP
+  RESERVA
+  FORA
+
+  @@map("roster_slot")
+}
+
+/// Escalação de um time inscrito num torneio (sem FORA).
+enum LineupSlot {
+  LINEUP
+  RESERVA
+
+  @@map("lineup_slot")
+}
+
+/// Convites de time, pedidos de entrada em time e pedidos de amizade.
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELLED
+
+  @@map("request_status")
+}
+
+enum TournamentStatus {
+  draft
+  open
+  active
+  finished
+
+  @@map("tournament_status")
+}
+
+enum TournamentStructure {
+  single_elim
+  double_elim
+  groups_single_elim
+  groups_double_elim
+  mix_single_elim
+
+  @@map("tournament_structure")
+}
+
+enum MatchFormat {
+  MD1
+  MD3
+  MD5
+
+  @@map("match_format")
+}
+
+enum PrizeTierType {
+  single
+  range
+
+  @@map("prize_tier_type")
+}
+
+enum MatchStage {
+  GROUP
+  BRACKET
+
+  @@map("match_stage")
+}
+
+enum BracketRound {
+  OITAVAS
+  QUARTAS
+  SEMIFINAL
+  FINAL
+  LB_R1
+  LB_R2
+  LB_R3
+  LB_R4
+  LB_R5
+  LB_R6
+  LB_FINAL
+  GRAND_FINAL
+
+  @@map("bracket_round")
+}
+
+enum BracketSide {
+  winners
+  losers
+  grand
+
+  @@map("bracket_side")
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  COMPLETED
+
+  @@map("match_status")
+}
+
+enum MatchSlot {
+  TEAM1
+  TEAM2
+
+  @@map("match_slot")
+}
+
+/// Veto (AVAILABLE/BANNED_*/PICKED) e mapas jogados (PICKED com placar, NOT_PLAYED) na mesma tabela.
+enum MatchMapStatus {
+  AVAILABLE
+  BANNED_TEAM1
+  BANNED_TEAM2
+  PICKED
+  NOT_PLAYED
+
+  @@map("match_map_status")
+}
+
+enum FeedLinkProvider {
+  youtube
+  twitch
+  kick
+  vimeo
+  tiktok
+  web
+
+  @@map("feed_link_provider")
+}
+
+enum FeedLinkKind {
+  video
+  short
+  live
+  clip
+  channel
+  link
+
+  @@map("feed_link_kind")
+}
+
+enum ReportReason {
+  cheat
+  toxic
+  inappropriate
+  antigame
+  spam
+  other
+
+  @@map("report_reason")
+}
+
+enum ReportStatus {
+  pending
+  reviewed
+  dismissed
+
+  @@map("report_status")
+}
+
+enum NotificationType {
+  TEAM_INVITE
+  TEAM_JOIN_REQUEST
+  TEAM_REMOVED
+  FRIEND_REQUEST
+  REGISTRATION_CONFIRMED
+  MATCH_RELEASED
+  MATCH_ADMIN_CALLED
+  REPORT_RESOLVED
+
+  @@map("notification_type")
+}
+
+enum UploadKind {
+  avatar
+  banner
+  team_logo
+  team_banner
+  tournament_banner
+  map_image
+  feed_image
+  match_evidence
+  report_evidence
+
+  @@map("upload_kind")
+}
+
+// =====================================================================================
+// Usuários e autenticação
+// =====================================================================================
+
+model User {
+  id            String      @id @default(cuid())
+  name          String
+  /// Único sem diferenciar maiúsculas (citext).
+  nickname      String      @unique @db.Citext
+  knownAs       String?     @map("known_as")
+  /// ID da conta no jogo.
+  accountId     String?     @map("account_id")
+  customUrl     String?     @unique @map("custom_url") @db.Citext
+  description   String?
+  email         String      @unique @db.Citext
+  passwordHash  String      @map("password_hash")
+  avatarUrl     String?     @map("avatar_url")
+  bannerUrl     String?     @map("banner_url")
+  /// { facebook?, youtube?, instagram?, twitter?, tiktok?, twitch?, kick? } — só o handle, validado por Zod.
+  socialLinks   Json?       @map("social_links")
+  inGameRole    InGameRole? @map("in_game_role")
+  userType      UserType    @default(player) @map("user_type")
+  accountActive Boolean     @default(true) @map("account_active")
+  /// Último status conhecido; a presença em tempo real vive no Redis (módulo realtime).
+  status        UserStatus  @default(offline)
+  /// Sem fonte automática ainda (o jogo não expõe): editados por admin em PATCH /users/:id/stats.
+  /// Partidas, vitórias, derrotas e win rate NÃO ficam aqui: são calculados a partir de Match.
+  kdRatio       Decimal     @default(0) @map("kd_ratio") @db.Decimal(5, 2)
+  headshots     Int         @default(0)
+  mvps          Int         @default(0)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sessions                 Session[]
+  teamsCaptained           Team[]                    @relation("TeamCaptain")
+  teamMemberships          TeamMembership[]
+  teamInvitesReceived      TeamInvite[]              @relation("TeamInviteUser")
+  teamInvitesSent          TeamInvite[]              @relation("TeamInviteInvitedBy")
+  teamJoinRequests         TeamJoinRequest[]
+  tournamentsCreated       Tournament[]
+  tournamentLineups        TournamentEntryPlayer[]
+  tournamentPlayerEntries  TournamentPlayerEntry[]
+  matchesAdminCalled       Match[]                   @relation("MatchAdminCalledBy")
+  matchesAdminCallResolved Match[]                   @relation("MatchAdminCallResolvedBy")
+  matchEvidence            MatchEvidence[]
+  matchChatMessages        MatchChatMessage[]
+  friendshipsAsA           Friendship[]              @relation("FriendshipUserA")
+  friendshipsAsB           Friendship[]              @relation("FriendshipUserB")
+  friendRequestsSent       FriendRequest[]           @relation("FriendRequestFrom")
+  friendRequestsReceived   FriendRequest[]           @relation("FriendRequestTo")
+  conversations            ConversationParticipant[]
+  directMessages           DirectMessage[]
+  feedPosts                FeedPost[]
+  feedPollVotes            FeedPollVote[]
+  feedPostLikes            FeedPostLike[]
+  feedComments             FeedComment[]
+  feedCommentLikes         FeedCommentLike[]
+  reportsMade              PlayerReport[]            @relation("ReportReporter")
+  reportsReceived          PlayerReport[]            @relation("ReportReported")
+  reportsReviewed          PlayerReport[]            @relation("ReportReviewer")
+  notifications            Notification[]
+  auditLogs                AuditLog[]
+  uploads                  Upload[]
+
+  @@index([userType])
+  @@map("users")
+}
+
+model Session {
+  id               String    @id @default(cuid())
+  userId           String    @map("user_id")
+  /// Hash do refresh token (nunca o token em claro). Achável mesmo revogado, para detectar reuso.
+  refreshTokenHash String    @unique @map("refresh_token_hash")
+  userAgent        String?   @map("user_agent")
+  ip               String?
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz(3)
+  lastUsedAt       DateTime? @map("last_used_at") @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+// =====================================================================================
+// Times
+// =====================================================================================
+
+model Team {
+  id          String    @id @default(cuid())
+  name        String    @db.Citext
+  tag         String    @db.Citext
+  logoUrl     String?   @map("logo_url")
+  bannerUrl   String?   @map("banner_url")
+  description String?
+  /// Mesmo formato de User.socialLinks.
+  socialLinks Json?     @map("social_links")
+  maxMembers  Int       @default(10) @map("max_members")
+  /// Espelha a membership ativa com role CAPITAO (mantido pelo TeamsService na mesma transação).
+  captainId   String    @map("captain_id")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  captain           User                  @relation("TeamCaptain", fields: [captainId], references: [id], onDelete: Restrict)
+  memberships       TeamMembership[]
+  invites           TeamInvite[]
+  joinRequests      TeamJoinRequest[]
+  tournamentEntries TournamentTeamEntry[]
+
+  // Nome e tag só precisam ser únicos entre times não excluídos.
+  @@unique([tag], map: "teams_tag_active_key", where: raw("deleted_at IS NULL"))
+  @@unique([name], map: "teams_name_active_key", where: raw("deleted_at IS NULL"))
+  @@unique([captainId], map: "teams_captain_active_key", where: raw("deleted_at IS NULL"))
+  @@map("teams")
+}
+
+/// Membros atuais: leftAt nulo. Ex-membros: leftAt preenchido (histórico).
+model TeamMembership {
+  id         String     @id @default(cuid())
+  teamId     String     @map("team_id")
+  userId     String     @map("user_id")
+  role       TeamRole   @default(PLAYER)
+  rosterSlot RosterSlot @default(FORA) @map("roster_slot")
+  joinedAt   DateTime   @default(now()) @map("joined_at") @db.Timestamptz(3)
+  leftAt     DateTime?  @map("left_at") @db.Timestamptz(3)
+  kickReason String?    @map("kick_reason")
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId], map: "team_memberships_one_active_team_per_user", where: raw("left_at IS NULL"))
+  @@unique([teamId], map: "team_memberships_one_captain_per_team", where: raw("left_at IS NULL AND role = 'CAPITAO'"))
+  @@index([teamId, leftAt])
+  @@map("team_memberships")
+}
+
+model TeamInvite {
+  id          String        @id @default(cuid())
+  teamId      String        @map("team_id")
+  userId      String        @map("user_id")
+  invitedById String        @map("invited_by_id")
+  status      RequestStatus @default(PENDING)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  respondedAt DateTime?     @map("responded_at") @db.Timestamptz(3)
+
+  team      Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user      User @relation("TeamInviteUser", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy User @relation("TeamInviteInvitedBy", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId], map: "team_invites_one_pending_key", where: raw("status = 'PENDING'"))
+  @@index([userId, status])
+  @@map("team_invites")
+}
+
+model TeamJoinRequest {
+  id          String        @id @default(cuid())
+  teamId      String        @map("team_id")
+  userId      String        @map("user_id")
+  status      RequestStatus @default(PENDING)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  respondedAt DateTime?     @map("responded_at") @db.Timestamptz(3)
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId], map: "team_join_requests_one_pending_key", where: raw("status = 'PENDING'"))
+  @@index([teamId, status])
+  @@map("team_join_requests")
+}
+
+// =====================================================================================
+// Mapas
+// =====================================================================================
+
+model GameMap {
+  id        String   @id @default(cuid())
+  name      String
+  /// Nome normalizado (minúsculas, sem espaço/_/-) para impedir duplicatas como "Crossport" e "cross_port".
+  nameKey   String   @unique @map("name_key")
+  imageUrl  String   @map("image_url")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tournaments TournamentMap[]
+  matchMaps   MatchMap[]
+
+  @@map("game_maps")
+}
+
+// =====================================================================================
+// Torneios
+// =====================================================================================
+
+model Tournament {
+  id                 String              @id @default(cuid())
+  name               String
+  tag                String
+  description        String?
+  bannerUrl          String?             @map("banner_url")
+  status             TournamentStatus    @default(draft)
+  structure          TournamentStructure @default(single_elim)
+  groupFormat        MatchFormat         @default(MD1) @map("group_format")
+  knockoutFormat     MatchFormat         @default(MD3) @map("knockout_format")
+  finalFormat        MatchFormat         @default(MD5) @map("final_format")
+  /// Dupla eliminação; nulo = usa finalFormat.
+  winnersFinalFormat MatchFormat?        @map("winners_final_format")
+  /// Dupla eliminação; nulo = usa finalFormat.
+  losersFinalFormat  MatchFormat?        @map("losers_final_format")
+  groupCount         Int?                @map("group_count")
+  qualifyPerGroup    Int?                @map("qualify_per_group")
+  startDate          DateTime            @map("start_date") @db.Timestamptz(3)
+  endDate            DateTime            @map("end_date") @db.Timestamptz(3)
+  /// Texto livre (ex.: "R$ 1.500").
+  prizePool          String?             @map("prize_pool")
+  maxTeams           Int                 @map("max_teams")
+  /// MIX: limite de jogadores aprovados (nulo = maxTeams × 5).
+  maxPlayers         Int?                @map("max_players")
+  server             String?
+  /// Inscrição campeã (time real ou time MIX). Preenchido quando o torneio finaliza.
+  championEntryId    String?             @unique @map("champion_entry_id")
+  createdById        String?             @map("created_by_id")
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  championEntry TournamentTeamEntry?    @relation("TournamentChampion", fields: [championEntryId], references: [id], onDelete: SetNull)
+  createdBy     User?                   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  prizeTiers    TournamentPrizeTier[]
+  ruleTopics    TournamentRuleTopic[]
+  maps          TournamentMap[]
+  entries       TournamentTeamEntry[]   @relation("TournamentEntries")
+  playerEntries TournamentPlayerEntry[]
+  groups        TournamentGroup[]
+  matches       Match[]
+  results       TournamentResult[]
+
+  @@index([status, startDate])
+  @@index([startDate])
+  @@map("tournaments")
+}
+
+model TournamentPrizeTier {
+  id           String        @id @default(cuid())
+  tournamentId String        @map("tournament_id")
+  type         PrizeTierType
+  fromPlace    Int           @map("from_place")
+  toPlace      Int           @map("to_place")
+  /// Texto livre (ex.: "R$ 1.000 + 50k player").
+  reward       String
+  /// Pontos de ranking para cada time da faixa.
+  points       Int           @default(0)
+
+  tournament Tournament         @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  results    TournamentResult[]
+
+  @@index([tournamentId, fromPlace])
+  @@map("tournament_prize_tiers")
+}
+
+model TournamentRuleTopic {
+  id           String   @id @default(cuid())
+  tournamentId String   @map("tournament_id")
+  title        String
+  items        String[]
+  order        Int
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+
+  @@unique([tournamentId, order])
+  @@map("tournament_rule_topics")
+}
+
+/// Pool de mapas do torneio.
+model TournamentMap {
+  tournamentId String @map("tournament_id")
+  mapId        String @map("map_id")
+  order        Int
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  map        GameMap    @relation(fields: [mapId], references: [id], onDelete: Restrict)
+
+  @@id([tournamentId, mapId])
+  @@index([mapId])
+  @@map("tournament_maps")
+}
+
+/// Participante da tabela/chave: time real (teamId) ou time sorteado no MIX (isMixTeam, teamId nulo).
+model TournamentTeamEntry {
+  id           String   @id @default(cuid())
+  tournamentId String   @map("tournament_id")
+  /// Nulo apenas em times MIX. Nome/tag/logo vêm de Team; times MIX exibem "MIX #<seed>".
+  teamId       String?  @map("team_id")
+  seed         Int?
+  /// false = aguardando aprovação do admin.
+  confirmed    Boolean  @default(false)
+  registeredAt DateTime @default(now()) @map("registered_at") @db.Timestamptz(3)
+  isMixTeam    Boolean  @default(false) @map("is_mix_team")
+
+  tournament      Tournament              @relation("TournamentEntries", fields: [tournamentId], references: [id], onDelete: Cascade)
+  team            Team?                   @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  championOf      Tournament?             @relation("TournamentChampion")
+  players         TournamentEntryPlayer[]
+  mixPlayers      TournamentPlayerEntry[]
+  groupMembership TournamentGroupTeam?
+  matchesAsTeam1  Match[]                 @relation("MatchTeam1")
+  matchesAsTeam2  Match[]                 @relation("MatchTeam2")
+  matchesWon      Match[]                 @relation("MatchWinner")
+  result          TournamentResult?
+
+  /// Alvo das FKs compostas que garantem "mesmo torneio" (TournamentEntryPlayer, TournamentResult).
+  @@unique([id, tournamentId])
+  @@unique([tournamentId, teamId])
+  @@index([tournamentId, confirmed])
+  @@index([teamId])
+  @@map("tournament_team_entries")
+}
+
+/// Escalação da inscrição (snapshot por torneio, independente do elenco atual do time).
+model TournamentEntryPlayer {
+  entryId      String     @map("entry_id")
+  tournamentId String     @map("tournament_id")
+  userId       String     @map("user_id")
+  slot         LineupSlot
+
+  entry TournamentTeamEntry @relation(fields: [entryId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  user  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, userId])
+  /// Um jogador em no máximo uma inscrição por torneio.
+  @@unique([tournamentId, userId])
+  @@map("tournament_entry_players")
+}
+
+/// Inscrição individual no MIX.
+model TournamentPlayerEntry {
+  tournamentId   String   @map("tournament_id")
+  userId         String   @map("user_id")
+  confirmed      Boolean  @default(false)
+  registeredAt   DateTime @default(now()) @map("registered_at") @db.Timestamptz(3)
+  /// Time MIX sorteado (mesmo torneio; validado no service).
+  mixTeamEntryId String?  @map("mix_team_entry_id")
+
+  tournament   Tournament           @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mixTeamEntry TournamentTeamEntry? @relation(fields: [mixTeamEntryId], references: [id], onDelete: SetNull)
+
+  @@id([tournamentId, userId])
+  @@index([mixTeamEntryId])
+  @@map("tournament_player_entries")
+}
+
+model TournamentGroup {
+  id           String @id @default(cuid())
+  tournamentId String @map("tournament_id")
+  /// "GRUPO A" … "GRUPO H"
+  name         String
+  order        Int
+
+  tournament Tournament            @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  teams      TournamentGroupTeam[]
+  matches    Match[]
+
+  @@unique([tournamentId, name])
+  @@unique([tournamentId, order])
+  @@map("tournament_groups")
+}
+
+/// Classificação do grupo não é tabela: é calculada a partir das partidas (tournament-engine/domain).
+model TournamentGroupTeam {
+  groupId String @map("group_id")
+  /// Uma inscrição fica em no máximo um grupo.
+  entryId String @unique @map("entry_id")
+
+  group TournamentGroup     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  entry TournamentTeamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, entryId])
+  @@map("tournament_group_teams")
+}
+
+/// Colocação final de uma inscrição; alimenta histórico do time e ranking.
+/// placement/points são gravados ao finalizar o torneio (fato histórico, não recalculado).
+model TournamentResult {
+  id           String   @id @default(cuid())
+  tournamentId String   @map("tournament_id")
+  entryId      String   @map("entry_id")
+  placement    Int
+  prizeTierId  String?  @map("prize_tier_id")
+  points       Int      @default(0)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tournament Tournament           @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  entry      TournamentTeamEntry  @relation(fields: [entryId, tournamentId], references: [id, tournamentId], onDelete: Cascade)
+  prizeTier  TournamentPrizeTier? @relation(fields: [prizeTierId], references: [id], onDelete: SetNull)
+
+  /// Um resultado por inscrição (o tournamentId é determinado pela inscrição).
+  @@unique([entryId, tournamentId])
+  @@index([tournamentId, placement])
+  @@map("tournament_results")
+}
+
+// =====================================================================================
+// Partidas (unifica TournamentMatch e MatchBracketGame do frontend)
+// =====================================================================================
+
+model Match {
+  id                    String        @id @default(cuid())
+  tournamentId          String        @map("tournament_id")
+  stage                 MatchStage
+  /// Só em stage = GROUP.
+  groupId               String?       @map("group_id")
+  /// Só em stage = BRACKET.
+  round                 BracketRound?
+  bracketSide           BracketSide?  @map("bracket_side")
+  matchNumber           Int           @map("match_number")
+  /// Nulos enquanto o confronto não está definido ("A DEFINIR").
+  team1EntryId          String?       @map("team1_entry_id")
+  team2EntryId          String?       @map("team2_entry_id")
+  team1Score            Int           @default(0) @map("team1_score")
+  team2Score            Int           @default(0) @map("team2_score")
+  winnerEntryId         String?       @map("winner_entry_id")
+  status                MatchStatus   @default(SCHEDULED)
+  /// Decidida por W.O.
+  wo                    Boolean       @default(false)
+  /// Vaga vazia na chave: criada COMPLETED e o time avança automaticamente.
+  isBye                 Boolean       @default(false) @map("is_bye")
+  scheduledAt           DateTime?     @map("scheduled_at") @db.Timestamptz(3)
+  startedAt             DateTime?     @map("started_at") @db.Timestamptz(3)
+  completedAt           DateTime?     @map("completed_at") @db.Timestamptz(3)
+  streamUrl             String?       @map("stream_url")
+  format                MatchFormat
+  server                String?
+  /// Para onde vai o vencedor (grafo da chave gerado pelo engine).
+  nextMatchId           String?       @map("next_match_id")
+  nextMatchSlot         MatchSlot?    @map("next_match_slot")
+  /// Dupla eliminação: para onde vai o perdedor.
+  loserNextMatchId      String?       @map("loser_next_match_id")
+  loserNextMatchSlot    MatchSlot?    @map("loser_next_match_slot")
+  adminCalledAt         DateTime?     @map("admin_called_at") @db.Timestamptz(3)
+  adminCalledById       String?       @map("admin_called_by_id")
+  /// Chamado atendido por um admin (CHECK: só existe com adminCalledAt).
+  adminCallResolvedAt   DateTime?     @map("admin_call_resolved_at") @db.Timestamptz(3)
+  adminCallResolvedById String?       @map("admin_call_resolved_by_id")
+  /// Lock otimista para placar/progressão concorrentes.
+  version               Int           @default(0)
+  createdAt             DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tournament          Tournament           @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  group               TournamentGroup?     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  // NoAction (checado no fim do comando) permite apagar o torneio em cascata; inscrição com partidas não pode ser apagada sozinha.
+  team1Entry          TournamentTeamEntry? @relation("MatchTeam1", fields: [team1EntryId], references: [id], onDelete: NoAction)
+  team2Entry          TournamentTeamEntry? @relation("MatchTeam2", fields: [team2EntryId], references: [id], onDelete: NoAction)
+  winnerEntry         TournamentTeamEntry? @relation("MatchWinner", fields: [winnerEntryId], references: [id], onDelete: NoAction)
+  nextMatch           Match?               @relation("MatchNext", fields: [nextMatchId], references: [id], onDelete: SetNull)
+  feederMatches       Match[]              @relation("MatchNext")
+  loserNextMatch      Match?               @relation("MatchLoserNext", fields: [loserNextMatchId], references: [id], onDelete: SetNull)
+  loserFeederMatches  Match[]              @relation("MatchLoserNext")
+  adminCalledBy       User?                @relation("MatchAdminCalledBy", fields: [adminCalledById], references: [id], onDelete: SetNull)
+  adminCallResolvedBy User?                @relation("MatchAdminCallResolvedBy", fields: [adminCallResolvedById], references: [id], onDelete: SetNull)
+  maps                MatchMap[]
+  evidence            MatchEvidence[]
+  chatMessages        MatchChatMessage[]
+
+  @@unique([tournamentId, matchNumber])
+  @@index([tournamentId, stage, round])
+  @@index([tournamentId, status])
+  @@index([groupId])
+  @@index([team1EntryId])
+  @@index([team2EntryId])
+  @@index([status, scheduledAt])
+  @@map("matches")
+}
+
+/// Decisões do veto, uma linha por mapa decidido: `order` é a sequência (1º ban, 2º ban, pick…).
+/// Mapas do pool sem linha estão disponíveis; os PICKED, em ordem, são os mapas jogados.
+model MatchMap {
+  id         String         @id @default(cuid())
+  matchId    String         @map("match_id")
+  mapId      String         @map("map_id")
+  order      Int
+  status     MatchMapStatus @default(AVAILABLE)
+  /// Lado que escolheu o mapa; nulo no mapa decisivo (sobra do veto). CHECK: só em PICKED.
+  pickedBy   MatchSlot?     @map("picked_by")
+  /// Placar do mapa (quando jogado).
+  team1Score Int?           @map("team1_score")
+  team2Score Int?           @map("team2_score")
+
+  match Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  map   GameMap @relation(fields: [mapId], references: [id], onDelete: Restrict)
+
+  @@unique([matchId, mapId])
+  @@unique([matchId, order])
+  @@index([mapId])
+  @@map("match_maps")
+}
+
+model MatchEvidence {
+  id           String   @id @default(cuid())
+  matchId      String   @map("match_id")
+  imageUrl     String   @map("image_url")
+  comment      String   @default("")
+  uploadedById String   @map("uploaded_by_id")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  match      Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  uploadedBy User  @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@index([matchId, createdAt])
+  @@map("match_evidence")
+}
+
+model MatchChatMessage {
+  id        String   @id @default(cuid())
+  matchId   String   @map("match_id")
+  /// Nulo em mensagens do sistema (system = true).
+  userId    String?  @map("user_id")
+  text      String
+  system    Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+  @@map("match_chat_messages")
+}
+
+// =====================================================================================
+// Amizades e mensagens diretas
+// =====================================================================================
+
+/// Par não ordenado guardado com userAId < userBId (CHECK na migration).
+model Friendship {
+  userAId   String   @map("user_a_id")
+  userBId   String   @map("user_b_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  userA User @relation("FriendshipUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB User @relation("FriendshipUserB", fields: [userBId], references: [id], onDelete: Cascade)
+
+  @@id([userAId, userBId])
+  @@index([userBId])
+  @@map("friendships")
+}
+
+model FriendRequest {
+  id          String        @id @default(cuid())
+  fromId      String        @map("from_id")
+  toId        String        @map("to_id")
+  status      RequestStatus @default(PENDING)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  respondedAt DateTime?     @map("responded_at") @db.Timestamptz(3)
+
+  from User @relation("FriendRequestFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to   User @relation("FriendRequestTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId], map: "friend_requests_one_pending_key", where: raw("status = 'PENDING'"))
+  @@index([toId, status])
+  @@map("friend_requests")
+}
+
+model Conversation {
+  id            String    @id @default(cuid())
+  /// Conversa 1:1: "<menorUserId>:<maiorUserId>", garante uma conversa por par.
+  directKey     String?   @unique @map("direct_key")
+  lastMessageAt DateTime? @map("last_message_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  participants ConversationParticipant[]
+  messages     DirectMessage[]
+
+  @@map("conversations")
+}
+
+model ConversationParticipant {
+  conversationId String    @map("conversation_id")
+  userId         String    @map("user_id")
+  lastReadAt     DateTime? @map("last_read_at") @db.Timestamptz(3)
+  joinedAt       DateTime  @default(now()) @map("joined_at") @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+  @@map("conversation_participants")
+}
+
+model DirectMessage {
+  id             String   @id @default(cuid())
+  conversationId String   @map("conversation_id")
+  senderId       String   @map("sender_id")
+  text           String
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt(sort: Desc), id(sort: Desc)])
+  @@map("direct_messages")
+}
+
+// =====================================================================================
+// Feed
+// =====================================================================================
+
+model LinkPreview {
+  id           String           @id @default(cuid())
+  url          String           @unique
+  provider     FeedLinkProvider
+  kind         FeedLinkKind
+  title        String
+  author       String?
+  thumbnailUrl String?          @map("thumbnail_url")
+  /// Na Twitch o parâmetro `parent` é adicionado pelo frontend.
+  embedUrl     String?          @map("embed_url")
+  /// Formato vertical (Shorts, TikTok).
+  vertical     Boolean          @default(false)
+  fetchedAt    DateTime         @default(now()) @map("fetched_at") @db.Timestamptz(3)
+
+  posts FeedPost[]
+
+  @@map("link_previews")
+}
+
+model FeedPost {
+  id            String    @id @default(cuid())
+  authorId      String    @map("author_id")
+  text          String    @default("")
+  linkPreviewId String?   @map("link_preview_id")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  author      User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  linkPreview LinkPreview?    @relation(fields: [linkPreviewId], references: [id], onDelete: SetNull)
+  images      FeedPostImage[]
+  poll        FeedPoll?
+  likes       FeedPostLike[]
+  comments    FeedComment[]
+
+  /// Timeline: posts não excluídos, mais recentes primeiro (paginação por createdAt + id).
+  @@index([createdAt(sort: Desc), id(sort: Desc)], map: "feed_posts_timeline_idx", where: raw("deleted_at IS NULL"))
+  @@index([authorId, createdAt(sort: Desc)])
+  @@map("feed_posts")
+}
+
+model FeedPostImage {
+  id     String @id @default(cuid())
+  postId String @map("post_id")
+  url    String
+  order  Int
+
+  post FeedPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, order])
+  @@map("feed_post_images")
+}
+
+model FeedPoll {
+  postId String   @id @map("post_id")
+  endsAt DateTime @map("ends_at") @db.Timestamptz(3)
+
+  post    FeedPost         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  options FeedPollOption[]
+  votes   FeedPollVote[]
+
+  @@map("feed_polls")
+}
+
+model FeedPollOption {
+  id     String @id @default(cuid())
+  postId String @map("post_id")
+  text   String
+  order  Int
+
+  poll  FeedPoll       @relation(fields: [postId], references: [postId], onDelete: Cascade)
+  votes FeedPollVote[]
+
+  /// Alvo da FK composta de FeedPollVote (o voto é numa opção da mesma enquete).
+  @@unique([id, postId])
+  @@unique([postId, order])
+  @@map("feed_poll_options")
+}
+
+/// Um voto por usuário por enquete (PK).
+model FeedPollVote {
+  postId    String   @map("post_id")
+  userId    String   @map("user_id")
+  optionId  String   @map("option_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  poll   FeedPoll       @relation(fields: [postId], references: [postId], onDelete: Cascade)
+  option FeedPollOption @relation(fields: [optionId, postId], references: [id, postId], onDelete: Cascade)
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+  @@index([optionId])
+  @@map("feed_poll_votes")
+}
+
+model FeedPostLike {
+  postId    String   @map("post_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  post FeedPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+  @@index([userId])
+  @@map("feed_post_likes")
+}
+
+model FeedComment {
+  id        String   @id @default(cuid())
+  postId    String   @map("post_id")
+  authorId  String   @map("author_id")
+  /// Sempre um comentário raiz do mesmo post (respostas têm 1 nível; garantido no FeedService).
+  parentId  String?  @map("parent_id")
+  text      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  post    FeedPost          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author  User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent  FeedComment?      @relation("FeedCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies FeedComment[]     @relation("FeedCommentReplies")
+  likes   FeedCommentLike[]
+
+  @@index([postId, createdAt])
+  @@index([parentId])
+  @@map("feed_comments")
+}
+
+model FeedCommentLike {
+  commentId String   @map("comment_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  comment FeedComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([commentId, userId])
+  @@index([userId])
+  @@map("feed_comment_likes")
+}
+
+// =====================================================================================
+// Moderação, notificações, auditoria e uploads
+// =====================================================================================
+
+model PlayerReport {
+  id             String       @id @default(cuid())
+  reporterId     String       @map("reporter_id")
+  reportedId     String       @map("reported_id")
+  reason         ReportReason
+  description    String       @default("")
+  evidenceUrl    String?      @map("evidence_url")
+  status         ReportStatus @default(pending)
+  reviewedById   String?      @map("reviewed_by_id")
+  reviewedAt     DateTime?    @map("reviewed_at") @db.Timestamptz(3)
+  resolutionNote String?      @map("resolution_note")
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  reporter   User  @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reported   User  @relation("ReportReported", fields: [reportedId], references: [id], onDelete: Cascade)
+  reviewedBy User? @relation("ReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  /// No máximo uma denúncia em análise por denunciante/denunciado.
+  @@unique([reporterId, reportedId], map: "player_reports_one_pending_key", where: raw("status = 'pending'"))
+  @@index([status, createdAt])
+  @@index([reportedId])
+  @@map("player_reports")
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  type      NotificationType
+  /// Só IDs; schema Zod por `type` no módulo notifications.
+  payload   Json             @default("{}")
+  readAt    DateTime?        @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId], map: "notifications_unread_idx", where: raw("read_at IS NULL"))
+  @@map("notifications")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  /// Nulo para ações do sistema (jobs).
+  actorId   String?  @map("actor_id")
+  /// Ex.: "user.type_changed", "match.result_set", "tournament.finished".
+  action    String
+  /// Ex.: "User", "Match", "Tournament".
+  entity    String
+  entityId  String?  @map("entity_id")
+  metadata  Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([actorId, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Upload {
+  id        String     @id @default(cuid())
+  ownerId   String     @map("owner_id")
+  /// Chave do objeto no bucket.
+  key       String     @unique
+  url       String
+  kind      UploadKind
+  mimeType  String     @map("mime_type")
+  /// Bytes.
+  size      Int
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, createdAt])
+  @@map("uploads")
+}

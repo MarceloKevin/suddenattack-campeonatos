@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #050608;
+    --bg-secondary: #08090C;
+    --card-primary: #0B0D11;
+    --card-secondary: #13161D;
+    --border-color: #252932;
+    --accent-red: #ED1C24;
+  }
+
+  body {
+    background-color: #050608;
+    color: #F2F2F2;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Oswald', 'Teko', impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-hud {
+  font-family: 'Teko', sans-serif;
+  letter-spacing: 0.08em;
+}
+
+/* Custom Tactical Patterns & Scanlines */
+.tactical-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(39, 43, 53, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 43, 53, 0.25) 1px, transparent 1px);
+}
+
+.tactical-dots {
+  background-image: radial-gradient(rgba(227, 27, 35, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.hud-corner {
+  position: relative;
+}
+.hud-corner::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #E31B23;
+  border-left: 2px solid #E31B23;
+}
+.hud-corner::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #E31B23;
+  border-right: 2px solid #E31B23;
+}
+
+/* Chat */
+.sa-chat-window {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(227, 27, 35, 0.06),
+    0 0 40px rgba(227, 27, 35, 0.08);
+  animation: sa-chat-enter 0.22s ease-out;
+}
+.sa-chat-body {
+  background-color: #090C12;
+  background-image: radial-gradient(rgba(227, 27, 35, 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+@keyframes sa-chat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.sa-chat-tip {
+  animation: sa-chat-tip-enter 0.14s ease-out;
+}
+@keyframes sa-chat-tip-enter {
+  from {
+    opacity: 0;
+    margin-right: -6px;
+  }
+  to {
+    opacity: 1;
+    margin-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa-chat-window,
+  .sa-chat-tip {
+    animation: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08090D;
+}
+::-webkit-scrollbar-thumb {
+  background: #272B35;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E31B23;
+}

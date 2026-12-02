@@ -1,0 +1,12 @@
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+node_modules/
